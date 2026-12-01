@@ -50,6 +50,14 @@ function loadImage(file) {
     i.src = u;
   });
 }
+/* HEIC photos become a JPG File first, so every image tool below can read them. Other files pass through. */
+async function heicToWeb(f) {
+  if (!/\.(heic|heif|hif)$/i.test(f.name) && !/^image\/(heic|heif)/i.test(f.type)) return f;
+  await loadScript('/heic.js');
+  const c = await window.TWNHeic.toCanvas(f), b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.95));
+  if (!b) throw new Error(f.name + ' could not be converted.');
+  return new File([b], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+}
 function parseRanges(str, n) {
   const out = new Set();
   String(str || '').split(',').map(s => s.trim()).filter(Boolean).forEach(part => {
@@ -307,7 +315,8 @@ function render(ui, t) {
 /* ---------- tool definitions ---------- */
 const TOOLS = {};
 const PDF = { accept: '.pdf,application/pdf', exts: ['.pdf'] };
-const IMG = { accept: 'image/*', exts: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp'] };
+const IMG = { accept: 'image/*,.heic,.heif,.hif', exts: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.heic'],
+  okFile: f => /\.(jpe?g|png|webp|gif|bmp|heic|heif|hif)$/i.test(f.name) };
 const sel = (id, label, opts, extra) => `<div class="opt-row"><span class="opt-lbl">${label}</span><select class="opt-sel" id="${id}">${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>${extra || ''}`;
 const txt = (id, label, ph, val) => `<div class="opt-row"><span class="opt-lbl">${label}</span><input class="opt-inp" id="${id}" placeholder="${ph || ''}" value="${val || ''}"></div>`;
 
@@ -368,6 +377,7 @@ TOOLS['jpg-to-pdf'] = Object.assign({}, IMG, {
   opts: sel('o_size', 'Page size', [['a4', 'A4 (fit image, with margin)'], ['fit', 'Same size as each image']]),
   async run(files, o) {
     await need('pdflib');
+    files = await Promise.all(files.map(heicToWeb));
     const doc = await PDFLib.PDFDocument.create();
     for (let i = 0; i < files.length; i++) {
       o.prog(i / files.length, 'Adding ' + files[i].name);
@@ -667,7 +677,7 @@ TOOLS['upscale-image'] = Object.assign({}, IMG, {
     sel('o_fmt', 'Output', [['image/png', 'PNG'], ['image/jpeg', 'JPG'], ['image/webp', 'WebP']]) +
     '<p class="up-sub">Smart resampling plus sharpening. It enlarges the image cleanly, but it does not invent new detail like AI upscalers.</p>',
   async run(files, o) {
-    const img = await loadImage(files[0]), f = parseInt(o.v('o_f')), W = img.naturalWidth * f, H = img.naturalHeight * f;
+    const img = await loadImage(await heicToWeb(files[0])), f = parseInt(o.v('o_f')), W = img.naturalWidth * f, H = img.naturalHeight * f;
     if (Math.max(W, H) > 9000 || W * H > 64e6) throw new Error('The result would be too large (' + W + '×' + H + '). Try a smaller scale or a smaller image.');
     let c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0);
     while (c.width < W) {
@@ -765,7 +775,7 @@ TOOLS['image-to-text'] = Object.assign({}, IMG, {
     '<p class="up-sub">Text recognition runs in your browser. The first run downloads the language data, so it can take a little while.</p>',
   async run(files, o) {
     await need('tess');
-    const r = await Tesseract.recognize(files[0], o.v('o_lang'), { logger: m => { if (m.progress !== undefined) o.prog(m.progress, (m.status || 'Working') + '…'); } });
+    const r = await Tesseract.recognize(await heicToWeb(files[0]), o.v('o_lang'), { logger: m => { if (m.progress !== undefined) o.prog(m.progress, (m.status || 'Working') + '…'); } });
     const text = (r.data.text || '').trim();
     if (!text) throw new Error('No text could be found in this image. Try a sharper or higher-resolution picture.');
     return [{ name: baseName(files[0].name) + '.txt', blob: blobOf(text, 'text/plain;charset=utf-8'), text }];
@@ -776,7 +786,7 @@ TOOLS['crop-image'] = {
   custom(ui) {
     ui.innerHTML = `
       <div class="upload cz-drop" id="crDrop" tabindex="0" role="button" aria-label="Choose an image">
-        <input type="file" class="hidden-file" id="crIn" accept="image/*">
+        <input type="file" class="hidden-file" id="crIn" accept="image/*,.heic,.heif,.hif">
         <div class="cz-up-ico">${UP_ICO}</div><div class="up-title">Drop an image here</div><div class="up-sub">or click to browse</div>
         <span class="cz-pick">Choose image</span></div>
       <div id="crWork" style="display:none">
@@ -800,8 +810,11 @@ TOOLS['crop-image'] = {
       if (r) { h = w / r; if (h > H * 0.9) { h = H * 0.9; w = h * r; } }
       B = { x: (W - w) / 2, y: (H - h) / 2, w, h }; paint();
     }
-    function load(f) {
-      if (!f || !f.type.startsWith('image/')) return;
+    async function load(f) {
+      if (!f) return;
+      const heic = /\.(heic|heif|hif)$/i.test(f.name) || /^image\/(heic|heif)/i.test(f.type);
+      if (!heic && !f.type.startsWith('image/')) return;
+      if (heic) { toast('Reading HEIC photo…'); try { f = await heicToWeb(f); } catch (e) { toast(e.message, false); return; } }
       file = f; img.onload = () => { drop.style.display = 'none'; work.style.display = 'block'; initBox(); };
       img.src = URL.createObjectURL(f);
     }

@@ -173,9 +173,9 @@ function rImgTool(ui,t){
   else if(t.id==='photo-filter')opts=`<div class="opts"><div class="opts-t">Filter</div><div class="opt-row"><span class="opt-lbl">Look</span><select class="opt-sel" id="pfL"><option value="vivid">Vivid</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="sepia">Sepia</option><option value="fade">Fade</option><option value="bw">Black and white</option></select></div></div>`;  const fmt=t.id==='image-to-jpg'?'jpeg':t.id==='image-to-png'?'png':t.id==='image-to-webp'?'webp':'jpeg';
   ui.innerHTML=`
     <div class="upload" id="imgA" onclick="document.getElementById('imgF').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="imgDrop(event)">
-      <input type="file" class="hidden-file" id="imgF" accept="image/*" onchange="loadImg(this.files[0])">
+      <input type="file" class="hidden-file" id="imgF" accept="image/*,.heic,.heif,.hif" onchange="loadImg(this.files[0])">
       <div class="up-ico">🖼️</div><div class="up-title">Drop image here or click to browse</div>
-      <div class="up-sub">Supports JPG, PNG, GIF, WebP, BMP</div>
+      <div class="up-sub">Supports JPG, PNG, GIF, WebP, BMP, HEIC</div>
     </div>
     ${opts}
     <div id="imgPrevs" style="display:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
@@ -189,8 +189,20 @@ function rImgTool(ui,t){
   let curImg=null,curFile=null;
   if(t.id==='resize-image'){const rw=document.getElementById('rw'),rh=document.getElementById('rh'),lk=document.getElementById('rLock');rw.addEventListener('input',()=>{if(lk.checked&&curImg)rh.value=Math.max(1,Math.round(rw.value*curImg.height/curImg.width))});rh.addEventListener('input',()=>{if(lk.checked&&curImg)rw.value=Math.max(1,Math.round(rh.value*curImg.width/curImg.height))})}
   window.imgDrop=function(e){e.preventDefault();document.getElementById('imgA').classList.remove('drag');if(e.dataTransfer.files[0])loadImg(e.dataTransfer.files[0])};
-  window.loadImg=function(f){
-    if(!f||!f.type.startsWith('image/'))return;curFile=f;
+  window.loadImg=async function(f){
+    if(!f)return;
+    const heic=/\.(heic|heif|hif)$/i.test(f.name)||/^image\/(heic|heif)/i.test(f.type);
+    if(!heic&&!f.type.startsWith('image/'))return;
+    if(heic){
+      showToast('Reading HEIC photo…','success');
+      try{
+        if(!window.TWNHeic)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='/heic.js';s.onload=ok;s.onerror=()=>no(new Error('Could not load the HEIC reader. Check your connection and try again.'));document.head.appendChild(s)});
+        const c=await window.TWNHeic.toCanvas(f),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));
+        if(!b)throw new Error(f.name+' could not be converted.');
+        f=new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
+      }catch(e){showToast(e.message,'error');return}
+    }
+    curFile=f;
     const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{curImg=img;if(t.id==='resize-image'){document.getElementById('rw').value=img.width;document.getElementById('rh').value=img.height}document.getElementById('imgPrevs').style.display='grid';document.getElementById('imgA').style.display='none';document.getElementById('oP').innerHTML=`<img src="${e.target.result}">`;document.getElementById('oI').textContent=`${img.width}×${img.height} · ${(f.size/1024).toFixed(0)}KB`;document.getElementById('imgBtn').disabled=false};img.src=e.target.result};r.readAsDataURL(f)};
   window.procImg=function(){
     if(!curImg)return;const canvas=document.getElementById('imgC'),ctx=canvas.getContext('2d');
