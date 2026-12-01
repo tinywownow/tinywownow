@@ -8,12 +8,12 @@ function rCompress(ui,cfg){
   ui.innerHTML=`
     ${cfg.hero?'<div class="hx-card-hd"><span class="hx-card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><div><div class="hx-card-t">Image Compressor</div><div class="hx-card-s">JPG · PNG · WebP</div></div><span class="hx-free">Free</span></div>':''}
     <div class="upload cz-drop" id="czDrop" tabindex="0" role="button" aria-label="Choose images to compress">
-      <input type="file" class="hidden-file" id="czFile" accept="image/jpeg,image/png,image/webp" multiple>
+      <input type="file" class="hidden-file" id="czFile" accept="image/jpeg,image/png,image/webp,.heic,.heif,.hif,image/heic,image/heif" multiple>
       <div class="cz-up-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></div>
       <div class="up-title">Drop images here</div>
       <div class="up-sub">or paste with Ctrl+V · add many at once</div>
       <span class="cz-pick">Choose images</span>
-      <div class="up-fmts"><span class="fmt">JPG</span><span class="fmt">PNG</span><span class="fmt">WebP</span></div>
+      <div class="up-fmts"><span class="fmt">JPG</span><span class="fmt">PNG</span><span class="fmt">WebP</span><span class="fmt">HEIC</span></div>
     </div>
     <div class="opts cz-opts">
       <div class="opts-t">Compression level</div>
@@ -51,9 +51,29 @@ function rCompress(ui,cfg){
   const fs=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':Math.max(1,Math.round(b/1024))+' KB';
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const outName=it=>it.file.name.replace(/\.[^.]+$/,'')+'-compressed.'+EXT[it.outMime||it.file.type];
-  function add(fl){
-    let bad=0;[...fl].forEach(f=>{if(!EXT[f.type]){bad++;return}items.push({id:++uid,file:f,url:URL.createObjectURL(f),status:'wait'})});
-    if(bad)showToast(bad+' file(s) skipped — only JPG, PNG, WebP','error');
+  /* iPhone HEIC photos: decode them in the browser, then compress the JPG like any other image. */
+  let heicP=null;
+  function heicLib(){return heicP||(heicP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/heic.js';s.onload=ok;s.onerror=()=>{heicP=null;no(new Error('Could not load the HEIC reader. Check your connection and try again.'))};document.head.appendChild(s)}))}
+  const isHeic=f=>/\.(heic|heif|hif)$/i.test(f.name)||/^image\/(heic|heif)/i.test(f.type);
+  async function fromHeic(f){
+    await heicLib();
+    const c=await window.TWNHeic.toCanvas(f);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));
+    if(!b)throw new Error(f.name+' is too large for this browser to read.');
+    return new File([b],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'});
+  }
+  async function add(fl){
+    let bad=0,told=false;
+    for(const f of [...fl]){
+      let file=f,heic=false;
+      if(!EXT[f.type]){
+        if(!isHeic(f)){bad++;continue}
+        if(!told){showToast('Reading HEIC photos…');told=true}
+        try{file=await fromHeic(f);heic=true}catch(e){showToast(e&&e.message?e.message:f.name+' could not be read.','error');continue}
+      }
+      items.push({id:++uid,file,heic,url:URL.createObjectURL(file),status:'wait'});
+    }
+    if(bad)showToast(bad+' file(s) skipped — only JPG, PNG, WebP and HEIC','error');
     render();all();
   }
   function opts(){const kb=parseFloat($('czTg').value);return{q:parseInt($('czQ').value)/100,fmt:$('czFmt').value,mw:parseInt($('czMw').value)||0,mh:parseInt($('czMh').value)||0,tg:kb>0?Math.round(kb*1000):0}}
@@ -101,8 +121,8 @@ function rCompress(ui,cfg){
   function all(){const my=++run,s=opts();items.forEach(i=>{if(i.status!=='work')i.status='wait'});(async()=>{for(const it of items){if(my!==run)return;await one(it,s,my)}sum()})()}
   function html(it){
     const ok=it.status==='done',p=ok?Math.round((1-it.blob.size/it.file.size)*100):0;
-    let meta=fs(it.file.size)+(it.w?` · ${it.w}×${it.h}`:''),badge='';
-    if(ok){meta=`${fs(it.file.size)}<span class="ar">→</span><b>${fs(it.blob.size)}</b> · ${it.ow}×${it.oh}`;
+    let meta=fs(it.file.size)+(it.w?` · ${it.w}×${it.h}`:'')+(it.heic?' · from HEIC':''),badge='';
+    if(ok){meta=`${fs(it.file.size)}<span class="ar">→</span><b>${fs(it.blob.size)}</b> · ${it.ow}×${it.oh}${it.heic?' · from HEIC':''}`;
       badge=it.miss?'<span class="cz-badge warn">Over target</span>':it.kept?'<span class="cz-badge warn">Already optimal</span>':p>0?`<span class="cz-badge">−${p}%</span>`:`<span class="cz-badge warn">+${Math.abs(p)}%</span>`}
     else badge=it.status==='err'?'<span class="cz-badge warn">Failed</span>':'<span class="cz-badge warn">Working…</span>';
     return `<div class="cz-item" data-id="${it.id}"><div class="cz-thumb"><img src="${it.url}" alt=""></div>

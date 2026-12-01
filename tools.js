@@ -11,8 +11,7 @@ const LIBS = {
   xlsx: CDN + 'xlsx/0.18.5/xlsx.full.min.js',
   mammoth: CDN + 'mammoth/1.6.0/mammoth.browser.min.js',
   tess: CDN + 'tesseract.js/5.1.0/tesseract.min.js',
-  pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js',
-  heif: 'https://cdn.jsdelivr.net/npm/libheif-js@1.19.8/libheif-wasm/libheif-bundle.js'
+  pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
 };
 const PDFJS_WORKER = CDN + 'pdf.js/3.11.174/pdf.worker.min.js';
 const loaded = {};
@@ -1137,60 +1136,9 @@ TOOLS['add-subtitles'] = {
 };
 
 /* ---------- HEIC (iPhone photos) ---------- */
-let heifLib = null;
-/* Reads the first bytes, because the file name and type are often wrong: iOS can send a JPG
-   that is still named .HEIC, and Windows reports no type at all for HEIC files. */
-function sniffKind(u8) {
-  const s = (x, y) => String.fromCharCode.apply(null, u8.subarray(x, y));
-  if (u8.length > 12) {
-    if (u8[0] === 0xFF && u8[1] === 0xD8) return 'web';
-    if (u8[0] === 0x89 && s(1, 4) === 'PNG') return 'web';
-    if (s(0, 4) === 'GIF8' || s(0, 2) === 'BM' || (s(0, 4) === 'RIFF' && s(8, 12) === 'WEBP')) return 'web';
-    if (s(4, 8) === 'ftyp') return 'heif';
-  }
-  return 'unknown';
-}
-async function nativeCanvas(file) {
-  let src;
-  try { src = await createImageBitmap(file); }
-  catch (e) {
-    src = await new Promise((ok, no) => {
-      const u = URL.createObjectURL(file), i = new Image();
-      i.onload = () => ok(i); i.onerror = () => no(new Error('unreadable')); i.src = u;
-    });
-  }
-  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  c.getContext('2d').drawImage(src, 0, 0);
-  return c;
-}
-async function libheifCanvas(file, buf) {
-  await need('heif');
-  if (!heifLib) heifLib = window.libheif.HeifDecoder ? window.libheif : await window.libheif({});
-  const imgs = new heifLib.HeifDecoder().decode(buf);
-  if (!imgs || !imgs.length) throw new Error('no image');
-  const im = imgs[0], w = im.get_width(), h = im.get_height();
-  if (w * h > 100e6) throw new Error('TOO_LARGE');
-  const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const ctx = c.getContext('2d'), data = ctx.createImageData(w, h);
-  await new Promise((ok, no) => im.display(data, r => r ? ok() : no(new Error('decode failed'))));
-  ctx.putImageData(data, 0, 0);
-  return c;
-}
 async function heicCanvas(file) {
-  const buf = new Uint8Array(await file.arrayBuffer()), kind = sniffKind(buf);
-  if (kind === 'web') {
-    try { return await nativeCanvas(file); } catch (e) { throw new Error(file.name + ' could not be read as a photo.'); }
-  }
-  let first = null;
-  try { return await libheifCanvas(file, buf); }
-  catch (e) { first = e; }
-  if (first && first.message === 'TOO_LARGE') throw new Error(file.name + ' is too large to convert here (over 100 megapixels).');
-  try { return await nativeCanvas(file); } catch (e) { /* this browser cannot read HEIC either */ }
-  if (first && /load a required library/.test(first.message || '')) throw first;
-  throw new Error(file.name + (kind === 'heif'
-    ? ' uses a HEIC type this tool cannot read. Open it in your Photos app and export it as a JPG.'
-    : ' is not a photo this tool can read.'));
+  await loadScript('/heic.js');
+  return window.TWNHeic.toCanvas(file);
 }
 function heicTool(mime, ext, qualityUi) {
   return {
@@ -1202,7 +1150,7 @@ function heicTool(mime, ext, qualityUi) {
     /* After the first result, offer the other formats and the usual next steps. */
     onResults(out, items, src) {
       if (!items.length) return;
-      const alts = [['image/png', 'png', 'PNG', 'Lossless, larger file'], ['image/webp', 'webp', 'WebP', 'Smaller file for the web']].filter(a => a[0] !== mime);
+      const alts = [['image/jpeg', 'jpg', 'JPG', 'Smaller file, opens everywhere'], ['image/png', 'png', 'PNG', 'Lossless, larger file'], ['image/webp', 'webp', 'WebP', 'Smaller file for the web']].filter(a => a[0] !== mime);
       const box = document.createElement('div'); box.className = 'more-opts';
       box.innerHTML = '<div class="more-t">More options</div><div class="more-row">' +
         alts.map((a, i) => '<button type="button" class="more-btn" data-alt="' + i + '"><b>Save as ' + a[2] + '</b><span>' + a[3] + '</span></button>').join('') +
@@ -1214,9 +1162,14 @@ function heicTool(mime, ext, qualityUi) {
         try {
           const res = [];
           for (const f of src) {
-            const blob = await canvasBlob(await heicCanvas(f), a[0], a[0] === 'image/webp' ? 0.92 : undefined);
+            let c = await heicCanvas(f);
+            if (a[0] === 'image/jpeg') {
+              const w = document.createElement('canvas'); w.width = c.width; w.height = c.height;
+              const x = w.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w.width, w.height); x.drawImage(c, 0, 0); c = w;
+            }
+            const blob = await canvasBlob(c, a[0], a[0] === 'image/png' ? undefined : 0.92);
             if (!blob) throw new Error(f.name + ' is too large for this browser to save.');
-            res.push({ name: baseName(f.name) + '.' + (blob.type === 'image/webp' ? 'webp' : 'png'), blob });
+            res.push({ name: baseName(f.name) + '.' + (blob.type === 'image/webp' ? 'webp' : blob.type === 'image/jpeg' ? 'jpg' : 'png'), blob });
           }
           if (res.length === 1) dlBlob(res[0].blob, res[0].name);
           else { await need('jszip'); const z = new JSZip(); res.forEach(r => z.file(r.name, r.blob)); dlBlob(await z.generateAsync({ type: 'blob' }), 'heic-to-' + a[1] + '.zip'); }
@@ -1245,6 +1198,7 @@ function heicTool(mime, ext, qualityUi) {
   };
 }
 TOOLS['heic-to-jpg'] = heicTool('image/jpeg', 'jpg', true);
+TOOLS['heic-to-png'] = heicTool('image/png', 'png', false);
 
 window.TWN = { has: id => !!TOOLS[id], render, ids: Object.keys(TOOLS) };
 })();

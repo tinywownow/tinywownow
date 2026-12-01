@@ -9,7 +9,7 @@ module.exports = {
     use: ['A form accepts only images under 100 KB or 200 KB.', 'You want faster web pages without visible quality loss.', 'You need to email many photos and want smaller attachments.'],
     tips: [
       'Type your limit in Target size, or tap 20, 50, 100 or 200 KB. The tool finds the highest quality that fits. Read the full method in <a href="/blog/compress-image-to-100kb">how to compress an image to 100 KB, 50 KB or 20 KB</a>.',
-      'Choose JPG or WebP as the output for photos. Keep PNG for screenshots and graphics where every pixel matters.',
+      'Choose JPG or WebP as the output for photos. Keep PNG for screenshots and graphics where every pixel matters. You can also add iPhone HEIC photos. The tool reads them in your browser and saves JPG files.',
       'Set a Max width in Advanced options when you need the image only on screen. Fewer pixels give the biggest saving.',
       'Start from your original each time. Compressing an already compressed JPG again discards more detail.'
     ],
@@ -242,6 +242,28 @@ module.exports = {
     ],
     next: [['compress-image', 'Shrink the JPG to meet a size limit.'], ['jpg-to-pdf', 'Put your photos into one PDF.'], ['image-to-png', 'Keep a lossless copy instead.']],
     io: ['HEIC, HEIF', 'JPG']
+  },
+  'heic-to-png': {
+    title: 'HEIC to PNG Converter, No Upload',
+    meta: 'Convert HEIC photos from your iPhone to lossless PNG in your browser. Free, with no upload, no sign-up and no watermark.',
+    answer: 'HEIC to PNG converts iPhone and iPad photos to PNG, a lossless format that keeps every pixel and opens in any editor. The tool runs in your browser, so your photos never leave your device. Add one photo or many, then download the PNG files.',
+    steps: ['Drop your HEIC photos in, or click to choose them. You can add many at once.', 'Click Convert to PNG.', 'Download each photo, or click Download all.'],
+    use: ['You plan to edit the photo and want no extra quality loss.', 'A design app or a form asks for PNG files.', 'You want to keep transparent areas in HEIC files that have them.'],
+    tips: [
+      'Expect a big file. A PNG is often several times larger than the HEIC of the same photo.',
+      'Choose PNG for editing and graphics. For sharing, <a href="/heic-to-jpg">HEIC to JPG</a> gives a much smaller file.',
+      'Click Save as WebP under More options when you need a smaller file for a website.',
+      'Shrink a big PNG later with <a href="/resize-image">Resize Image</a>. Fewer pixels give the biggest saving.'
+    ],
+    limits: ['The PNG is not smaller than the HEIC, because PNG does not compress photos well.', 'The tool converts the main image in each file and ignores extra images stored inside it.', 'The PNG carries no metadata, such as location, and no colour profile.'],
+    faq: [
+      ['Is HEIC to PNG lossless?', 'The PNG keeps every pixel the tool reads from the HEIC. The HEIC is already compressed, so the PNG cannot bring back detail that the HEIC dropped.'],
+      ['Why is the PNG so much bigger than the HEIC?', 'HEIC compresses photos very well, and PNG does not. A PNG of the same photo is often several times bigger.'],
+      ['Should I choose PNG or JPG?', 'Choose PNG for editing, graphics and screenshots. Choose JPG for sharing, email and uploads, because the file is far smaller.'],
+      ['Can I convert many HEIC files at once?', 'Yes. Add as many photos as you like, then click Download all to get one ZIP file.']
+    ],
+    next: [['heic-to-jpg', 'Make a much smaller file for sharing.'], ['resize-image', 'Cut the pixel size of a big PNG.'], ['image-to-webp', 'Make a smaller file for the web.']],
+    io: ['HEIC, HEIF', 'PNG']
   },
   'image-to-text': {
     title: 'Image to Text (OCR) Online, Free',
