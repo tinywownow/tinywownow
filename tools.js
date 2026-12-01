@@ -288,6 +288,7 @@ function render(ui, t) {
         <button class="btn-dl" data-dl="${i}">Download</button></div>
         ${r.text !== undefined ? `<textarea class="tf-txt" readonly>${esc(r.text)}</textarea><button class="btn-dl" data-cp="${i}" style="margin-top:8px">Copy text</button>` : ''}`).join('')}`;
     out.classList.add('show');
+    if (cfg.onResults) cfg.onResults(out, items, files.slice());
     out.onclick = async e => {
       const d = e.target.closest('[data-dl]'), c = e.target.closest('[data-cp]'), z = e.target.closest('#tfZip');
       if (d) dlBlob(items[+d.dataset.dl].blob, items[+d.dataset.dl].name);
@@ -1198,6 +1199,32 @@ function heicTool(mime, ext, qualityUi) {
     title: 'Drop HEIC photos here', sub: 'HEIC and HEIF files from an iPhone or iPad. Add as many as you like.',
     label: 'Convert to ' + ext.toUpperCase(), zipName: 'heic-to-' + ext,
     opts: qualityUi ? sel('o_q', 'Quality', [['0.92', 'High (recommended)'], ['0.82', 'Balanced'], ['0.7', 'Smaller file']]) : '',
+    /* After the first result, offer the other formats and the usual next steps. */
+    onResults(out, items, src) {
+      if (!items.length) return;
+      const alts = [['image/png', 'png', 'PNG', 'Lossless, larger file'], ['image/webp', 'webp', 'WebP', 'Smaller file for the web']].filter(a => a[0] !== mime);
+      const box = document.createElement('div'); box.className = 'more-opts';
+      box.innerHTML = '<div class="more-t">More options</div><div class="more-row">' +
+        alts.map((a, i) => '<button type="button" class="more-btn" data-alt="' + i + '"><b>Save as ' + a[2] + '</b><span>' + a[3] + '</span></button>').join('') +
+        '</div><div class="more-t more-t2">Next step</div><div class="more-row more-links"><a href="/compress-image">Compress to a target size</a><a href="/resize-image">Resize the photo</a><a href="/jpg-to-pdf">Put photos in a PDF</a></div>';
+      out.appendChild(box);
+      box.addEventListener('click', async e => {
+        const b = e.target.closest('[data-alt]'); if (!b) return;
+        const a = alts[+b.dataset.alt], label = b.innerHTML; b.disabled = true; b.innerHTML = '<b>Working…</b>';
+        try {
+          const res = [];
+          for (const f of src) {
+            const blob = await canvasBlob(await heicCanvas(f), a[0], a[0] === 'image/webp' ? 0.92 : undefined);
+            if (!blob) throw new Error(f.name + ' is too large for this browser to save.');
+            res.push({ name: baseName(f.name) + '.' + (blob.type === 'image/webp' ? 'webp' : 'png'), blob });
+          }
+          if (res.length === 1) dlBlob(res[0].blob, res[0].name);
+          else { await need('jszip'); const z = new JSZip(); res.forEach(r => z.file(r.name, r.blob)); dlBlob(await z.generateAsync({ type: 'blob' }), 'heic-to-' + a[1] + '.zip'); }
+          toast('Done!');
+        } catch (err) { toast(err && err.message ? err.message : 'Could not save the file.', false); }
+        finally { b.disabled = false; b.innerHTML = label; }
+      });
+    },
     async run(files, o) {
       const res = [];
       for (let i = 0; i < files.length; i++) {

@@ -554,3 +554,15 @@ a.aside-cta em{font-style:normal;font-weight:700;margin-top:6px}
 @media(max-width:900px){.use-list,.limit-list{grid-template-columns:1fr}}
 
 .hx-brand{display:block;font-size:.5em;letter-spacing:-.5px;color:#5a7047;margin-bottom:6px}
+
+/* HEIC: more options under the result */
+.more-opts{margin-top:16px;padding-top:16px;border-top:1px solid var(--bordersoft)}
+.more-t{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.more-t2{margin-top:16px}
+.more-row{display:flex;flex-wrap:wrap;gap:10px}
+.more-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 16px;border:1.5px solid var(--sageborder);background:var(--sagebg);color:var(--text);border-radius:12px;cursor:pointer;font:inherit;text-align:left;transition:border-color .15s,transform .15s}
+.more-btn b{font-size:.92rem}.more-btn span{font-size:.78rem;color:var(--text2)}
+.more-btn:hover{border-color:var(--sage2);transform:translateY(-1px)}
+.more-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.more-links a{padding:8px 14px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;font-weight:600;color:var(--sage3);text-decoration:none;background:var(--surface)}
+.more-links a:hover{border-color:var(--sage2)}
