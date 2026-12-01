@@ -227,7 +227,7 @@ function render(ui, t) {
     prog: (p, m) => { bar.style.width = Math.round(p * 100) + '%'; if (m) msg.textContent = m; },
     root: ui
   };
-  const okFile = f => !exts.length || exts.some(e => f.name.toLowerCase().endsWith(e.toLowerCase()));
+  const okFile = f => cfg.okFile ? cfg.okFile(f) : (!exts.length || exts.some(e => f.name.toLowerCase().endsWith(e.toLowerCase())));
   function showErr(m) { err.textContent = m; err.classList.add('show'); }
   function drawList() {
     list.innerHTML = files.map((f, i) => `<div class="tf-row" data-i="${i}">
@@ -1137,24 +1137,64 @@ TOOLS['add-subtitles'] = {
 
 /* ---------- HEIC (iPhone photos) ---------- */
 let heifLib = null;
-async function heicCanvas(file) {
+/* Reads the first bytes, because the file name and type are often wrong: iOS can send a JPG
+   that is still named .HEIC, and Windows reports no type at all for HEIC files. */
+function sniffKind(u8) {
+  const s = (x, y) => String.fromCharCode.apply(null, u8.subarray(x, y));
+  if (u8.length > 12) {
+    if (u8[0] === 0xFF && u8[1] === 0xD8) return 'web';
+    if (u8[0] === 0x89 && s(1, 4) === 'PNG') return 'web';
+    if (s(0, 4) === 'GIF8' || s(0, 2) === 'BM' || (s(0, 4) === 'RIFF' && s(8, 12) === 'WEBP')) return 'web';
+    if (s(4, 8) === 'ftyp') return 'heif';
+  }
+  return 'unknown';
+}
+async function nativeCanvas(file) {
+  let src;
+  try { src = await createImageBitmap(file); }
+  catch (e) {
+    src = await new Promise((ok, no) => {
+      const u = URL.createObjectURL(file), i = new Image();
+      i.onload = () => ok(i); i.onerror = () => no(new Error('unreadable')); i.src = u;
+    });
+  }
+  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(src, 0, 0);
+  return c;
+}
+async function libheifCanvas(file, buf) {
   await need('heif');
   if (!heifLib) heifLib = window.libheif.HeifDecoder ? window.libheif : await window.libheif({});
-  let imgs;
-  try { imgs = new heifLib.HeifDecoder().decode(new Uint8Array(await file.arrayBuffer())); }
-  catch (e) { throw new Error(file.name + ' is not a HEIC photo this tool can read.'); }
-  if (!imgs || !imgs.length) throw new Error(file.name + ' is not a HEIC photo this tool can read.');
+  const imgs = new heifLib.HeifDecoder().decode(buf);
+  if (!imgs || !imgs.length) throw new Error('no image');
   const im = imgs[0], w = im.get_width(), h = im.get_height();
-  if (w * h > 100e6) throw new Error(file.name + ' is too large to convert here (over 100 megapixels).');
+  if (w * h > 100e6) throw new Error('TOO_LARGE');
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const ctx = c.getContext('2d'), data = ctx.createImageData(w, h);
-  await new Promise((ok, no) => im.display(data, r => r ? ok() : no(new Error(file.name + ' could not be decoded.'))));
+  await new Promise((ok, no) => im.display(data, r => r ? ok() : no(new Error('decode failed'))));
   ctx.putImageData(data, 0, 0);
   return c;
 }
+async function heicCanvas(file) {
+  const buf = new Uint8Array(await file.arrayBuffer()), kind = sniffKind(buf);
+  if (kind === 'web') {
+    try { return await nativeCanvas(file); } catch (e) { throw new Error(file.name + ' could not be read as a photo.'); }
+  }
+  let first = null;
+  try { return await libheifCanvas(file, buf); }
+  catch (e) { first = e; }
+  if (first && first.message === 'TOO_LARGE') throw new Error(file.name + ' is too large to convert here (over 100 megapixels).');
+  try { return await nativeCanvas(file); } catch (e) { /* this browser cannot read HEIC either */ }
+  if (first && /load a required library/.test(first.message || '')) throw first;
+  throw new Error(file.name + (kind === 'heif'
+    ? ' uses a HEIC type this tool cannot read. Open it in your Photos app and export it as a JPG.'
+    : ' is not a photo this tool can read.'));
+}
 function heicTool(mime, ext, qualityUi) {
   return {
-    accept: '.heic,.heif,image/heic,image/heif', exts: ['.heic', '.heif'], multiple: true,
+    accept: '.heic,.heif,.hif,image/heic,image/heif', exts: ['.heic', '.heif', '.hif'], multiple: true,
+    okFile: f => /\.(heic|heif|hif)$/i.test(f.name) || /^image\//.test(f.type) || !/\.[a-z0-9]{2,5}$/i.test(f.name),
     title: 'Drop HEIC photos here', sub: 'HEIC and HEIF files from an iPhone or iPad. Add as many as you like.',
     label: 'Convert to ' + ext.toUpperCase(), zipName: 'heic-to-' + ext,
     opts: qualityUi ? sel('o_q', 'Quality', [['0.92', 'High (recommended)'], ['0.82', 'Balanced'], ['0.7', 'Smaller file']]) : '',
