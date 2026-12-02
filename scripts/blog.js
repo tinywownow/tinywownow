@@ -12,6 +12,7 @@ module.exports = [
     og: '/blog-img/open-heic-files-on-windows-og.png',
     ogAlt: 'Open HEIC files on Windows, or convert to JPG. Free HEIC to JPG converter from TinyWow Now.',
     related: ['compress-image-to-100kb'],
+    author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
     published: '2026-12-03',
     updated: '2026-12-03',
     readMin: 6,

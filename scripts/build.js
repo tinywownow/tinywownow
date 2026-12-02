@@ -251,13 +251,14 @@ const BLOG_AUTHOR = { '@type': 'Organization', '@id': ORG_ID, name: NAME + ' tea
     const aside = '<aside class="post-aside" aria-label="On this page"><div class="aside-box"><div class="aside-t">On this page</div><ul>' + toc + '</ul></div>' +
       (tl[0] ? '<a class="aside-cta" href="/' + tl[0].slug + '"><b>' + esc(tl[0].n) + '</b><span>Free, private, runs in your browser</span><em>Open the tool &rarr;</em></a>' : '') + '</aside>';
     const body = '<div class="wrap blog-wrap"><div class="post-layout"><article class="prose post">' + breadcrumb(pc) + '<h1>' + esc(p.h1) + '</h1>' +
-      '<p class="post-meta">By ' + esc(NAME) + ' team &middot; Published ' + longDate(p.published) + ' &middot; Updated ' + longDate(p.updated) + ' &middot; ' + p.readMin + ' min read</p>' +
+      '<p class="post-meta">By ' + (p.author ? esc(p.author.name) : esc(NAME) + ' team') + ' &middot; Published ' + longDate(p.published) + ' &middot; Updated ' + longDate(p.updated) + ' &middot; ' + p.readMin + ' min read</p>' +
       '<p class="post-lede">' + esc(p.answer) + '</p><nav class="post-toc" aria-label="In this guide"><div class="aside-t">In this guide</div><ul>' + toc + '</ul></nav>' + p.body +
       '<h2 id="faq">Frequently asked questions</h2>' + p.faq.map(q => '<div class="faq-i"><h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p></div>').join('') +
       (p.sources && p.sources.length ? '<h2 id="sources">Sources</h2><ul>' + p.sources.map(s => '<li><a href="' + s.u + '" rel="noopener" target="_blank">' + esc(s.n) + '</a></li>').join('') + '</ul>' : '') +
+      (p.author ? '<div class="author-box"><b>About the author</b><p><strong>' + esc(p.author.name) + '</strong> ' + esc(p.author.bio) + '</p></div>' : '') +
       (related.length ? '<h2 id="related">Related guides</h2><ul class="rel-list">' + related.map(r => '<li><a href="/blog/' + r.slug + '">' + esc(r.title) + '</a><span>' + esc(r.meta) + '</span></li>').join('') + '</ul>' : '') +
       '<h2 id="try">Try it free</h2><div class="tools-g" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">' + tl.map(t => toolCard(t, false)).join('') + '</div></article>' + aside + '</div></div>';
-    const posting = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.meta, url: abs('/blog/' + p.slug), mainEntityOfPage: { '@type': 'WebPage', '@id': abs('/blog/' + p.slug) }, datePublished: p.published, dateModified: p.updated, inLanguage: 'en', author: BLOG_AUTHOR, publisher: { '@id': ORG_ID }, isPartOf: { '@id': SITE + '/#website' } };
+    const posting = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.meta, url: abs('/blog/' + p.slug), mainEntityOfPage: { '@type': 'WebPage', '@id': abs('/blog/' + p.slug) }, datePublished: p.published, dateModified: p.updated, inLanguage: 'en', author: p.author ? { '@type': 'Person', name: p.author.name, worksFor: { '@id': ORG_ID } } : BLOG_AUTHOR, publisher: { '@id': ORG_ID }, isPartOf: { '@id': SITE + '/#website' } };
     if (p.og) posting.image = SITE + p.og; else if (OG) posting.image = OG;
     const ld = [posting,
       crumbLd([{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: p.title, href: '/blog/' + p.slug }]), faqLd(p.faq)];
