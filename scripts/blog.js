@@ -46,9 +46,12 @@ module.exports = [
       '<li><b>Camera format.</b> Go to Settings, then Camera, then Formats, and choose <em>Most Compatible</em>. The camera then saves JPG. Photos you took earlier stay HEIC.</li>' +
       '<li><b>Transfer setting.</b> Go to Settings, then Photos, and under <em>Transfer to Mac or PC</em> choose <em>Automatic</em>. The phone keeps shooting HEIC but converts the photos when you copy them to a computer.</li>' +
       '</ul>' +
+      '<figure><img src="/blog-img/iphone-camera-formats-path.webp" width="1000" height="400" loading="lazy" alt="Four steps on an iPhone: Settings, Camera, Formats, then choose Most Compatible"><figcaption>The menu path for the camera setting. This is our own illustration, not a screenshot of iOS.</figcaption></figure>' +
       '<p>Most Compatible makes files larger, so your storage fills faster. The Automatic transfer setting keeps the small files on the phone and gives your PC a JPG.</p>' +
       '<h2 id="extensions">Opening HEIC with Windows extensions</h2>' +
       '<p>Windows reads HEIC through two Microsoft Store add-ons: <a href="https://apps.microsoft.com/detail/9PMMSR1CGPWG" rel="noopener" target="_blank">HEIF Image Extensions</a> and <a href="https://apps.microsoft.com/detail/9nmzlz57r3t7" rel="noopener" target="_blank">HEVC Video Extensions</a>. HEIC photos use HEVC compression, so you need both. HEIF Image Extensions is free. HEVC Video Extensions costs $0.99 in the US Microsoft Store, and the price can differ in other countries.</p>' +
+      '<figure><img src="/blog-img/microsoft-store-heif.webp" width="660" height="380" loading="lazy" alt="Microsoft Store page for HEIF Image Extension with an Install button and no price"><figcaption>HEIF Image Extension in the Microsoft Store shows an Install button and no price.</figcaption></figure>' +
+      '<figure><img src="/blog-img/microsoft-store-hevc.webp" width="660" height="380" loading="lazy" alt="Microsoft Store page for HEVC Video Extensions with a 0.99 dollar price button"><figcaption>HEVC Video Extensions in the US Microsoft Store, checked on 3 December 2026. The price can differ in other countries.</figcaption></figure>' +
       '<p>Some device makers include a free version, listed as HEVC Video Extensions from Device Manufacturer. This route only helps you view the photo. The file stays HEIC, so a website or app that rejects HEIC still rejects it. Converting to JPG fixes that for every app.</p>' +
       '<h2 id="other">Other ways to convert a HEIC photo</h2>' +
       '<ul>' +

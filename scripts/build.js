@@ -248,11 +248,11 @@ const BLOG_AUTHOR = { '@type': 'Organization', '@id': ORG_ID, name: NAME + ' tea
     const related = (p.related || []).concat(POSTS.map(x => x.slug)).filter((v, i, a) => v !== p.slug && a.indexOf(v) === i).map(sl => POSTS.find(x => x.slug === sl)).filter(Boolean).slice(0, 3);
     const toc = (p.body.match(/<h2 id="[^"]+">.*?<\/h2>/g) || []).map(h => { const m = h.match(/<h2 id="([^"]+)">(.*?)<\/h2>/); return '<li><a href="#' + m[1] + '">' + m[2].replace(/<[^>]+>/g, '') + '</a></li>'; })
       .concat(['<li><a href="#faq">Frequently asked questions</a></li>', (p.sources && p.sources.length) ? '<li><a href="#sources">Sources</a></li>' : '', related.length ? '<li><a href="#related">Related guides</a></li>' : '']).join('');
-    const aside = '<aside class="post-aside" aria-label="On this page"><div class="aside-box"><div class="aside-t">On this page</div><ul>' + toc + '</ul></div>' +
+    const aside = '<aside class="post-aside" aria-label="Try the tool">' +
       (tl[0] ? '<a class="aside-cta" href="/' + tl[0].slug + '"><b>' + esc(tl[0].n) + '</b><span>Free, private, runs in your browser</span><em>Open the tool &rarr;</em></a>' : '') + '</aside>';
     const body = '<div class="wrap blog-wrap"><div class="post-layout"><article class="prose post">' + breadcrumb(pc) + '<h1>' + esc(p.h1) + '</h1>' +
       '<p class="post-meta">By ' + (p.author ? esc(p.author.name) : esc(NAME) + ' team') + ' &middot; Published ' + longDate(p.published) + ' &middot; Updated ' + longDate(p.updated) + ' &middot; ' + p.readMin + ' min read</p>' +
-      '<p class="post-lede">' + esc(p.answer) + '</p><nav class="post-toc" aria-label="In this guide"><div class="aside-t">In this guide</div><ul>' + toc + '</ul></nav>' + p.body +
+      '<p class="post-lede">' + esc(p.answer) + '</p><nav class="post-toc" aria-labelledby="toc-h"><h2 id="toc-h" class="toc-h">Contents</h2><ul>' + toc + '</ul></nav>' + p.body +
       '<h2 id="faq">Frequently asked questions</h2>' + p.faq.map(q => '<div class="faq-i"><h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p></div>').join('') +
       (p.sources && p.sources.length ? '<h2 id="sources">Sources</h2><ul>' + p.sources.map(s => '<li><a href="' + s.u + '" rel="noopener" target="_blank">' + esc(s.n) + '</a></li>').join('') + '</ul>' : '') +
       (p.author ? '<div class="author-box"><b>About the author</b><p><strong>' + esc(p.author.name) + '</strong> ' + esc(p.author.bio) + '</p></div>' : '') +
