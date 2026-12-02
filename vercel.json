@@ -3,7 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/image-compressor", "destination": "/compress-image", "permanent": true },
-    { "source": "/blog/jpg-vs-png-vs-webp", "destination": "/blog/compress-image-to-100kb", "permanent": true }
+    { "source": "/blog/jpg-vs-png-vs-webp", "destination": "/blog/compress-image-to-100kb", "permanent": true },
+    { "source": "/pdf-to-powerpoint", "destination": "/pdf-to-ppt", "permanent": true },
+    { "source": "/extract-audio", "destination": "/extract-audio-from-video", "permanent": true }
   ],
   "headers": [
     {
