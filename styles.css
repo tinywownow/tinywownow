@@ -566,3 +566,19 @@ a.aside-cta em{font-style:normal;font-weight:700;margin-top:6px}
 .more-btn:disabled{opacity:.6;cursor:wait;transform:none}
 .more-links a{padding:8px 14px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;font-weight:600;color:var(--sage3);text-decoration:none;background:var(--surface)}
 .more-links a:hover{border-color:var(--sage2)}
+
+.post-toc{margin:0 0 28px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.post-toc ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.post-toc li{margin:0;break-inside:avoid}
+.post-toc a{display:block;padding:6px 0;font-size:.92rem;color:var(--text2);text-decoration:none}
+.post-toc a:hover{color:var(--sage3)}
+@media(min-width:1001px){.post-toc{display:none}}
+@media(max-width:560px){.post-toc ul{columns:1}}
+.rel-list{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.rel-list li{margin:0;padding:14px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.rel-list a{font-weight:700;text-decoration:none;color:var(--text)}
+.rel-list a:hover{color:var(--sage3)}
+.rel-list span{display:block;margin-top:4px;font-size:.88rem;color:var(--text2)}
+.post figure{margin:22px 0}
+.post figure img{width:100%;height:auto;border:1px solid var(--border);border-radius:14px;display:block}
+.post figcaption{margin-top:8px;font-size:.85rem;color:var(--text3)}

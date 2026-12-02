@@ -6,23 +6,28 @@ module.exports = [
   {
     slug: 'open-heic-files-on-windows',
     title: 'How to Open HEIC Files on Windows, and Convert Them to JPG',
-    seoTitle: 'Open HEIC Files on Windows: 4 Free Ways',
-    h1: 'How to open HEIC files on Windows, and convert them to JPG',
-    meta: 'Four free ways to open an iPhone HEIC photo on Windows: change the iPhone setting, install the extensions, or convert HEIC to JPG in your browser.',
+    seoTitle: 'Open HEIC on Windows and Convert Them to JPG',
+    h1: 'How to Open HEIC Files on Windows, and Convert Them to JPG',
+    meta: 'Open an iPhone HEIC photo on Windows: change the iPhone setting, install the extensions, use Photos or Paint, or convert HEIC to JPG in your browser.',
+    og: '/blog-img/open-heic-files-on-windows-og.png',
+    ogAlt: 'Open HEIC files on Windows, or convert to JPG. Free HEIC to JPG converter from TinyWow Now.',
+    related: ['compress-image-to-100kb'],
     published: '2026-12-03',
     updated: '2026-12-03',
-    readMin: 5,
+    readMin: 6,
     answer: 'To open an iPhone HEIC photo on Windows, convert it to JPG. Open HEIC to JPG, add your photos, click Convert to JPG and download the files. The conversion runs in your browser, so the photos are not uploaded. To stop the problem at its source, set the iPhone camera to Most Compatible.',
     body:
       '<h2 id="what">What a HEIC file is</h2>' +
       '<p>HEIC is the photo format that iPhones and iPads use by default. It stores a photo in the HEIF container and compresses it with HEVC. Apple says the High Efficiency setting saves storage while keeping the same visual quality, which is why your iPhone uses it.</p>' +
       '<p>The trouble starts when you leave the Apple world. Many Windows apps, websites and upload forms do not accept HEIC. A photo that looks fine on your phone then fails to open or upload on a PC.</p>' +
-      '<h2 id="ways">Four ways to open HEIC photos</h2>' +
+      '<h2 id="ways">Six ways to open HEIC photos</h2>' +
       '<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Cost</th><th>Best for</th></tr></thead><tbody>' +
       '<tr><td>Set the iPhone camera to Most Compatible</td><td>Free</td><td>Future photos only. The phone saves JPG from now on.</td></tr>' +
       '<tr><td>Set Transfer to Mac or PC to Automatic</td><td>Free</td><td>Copying photos by cable. The phone converts them to JPG as they transfer.</td></tr>' +
-      '<tr><td>Install the HEIF and HEVC extensions</td><td>Free or paid, depending on the extension</td><td>Viewing HEIC in Windows apps. The file stays HEIC, so many sites still reject it.</td></tr>' +
-      '<tr><td>Convert HEIC to JPG in your browser</td><td>Free</td><td>Photos you already have. Nothing to install, and the photos stay on your device.</td></tr>' +
+      '<tr><td>Install the HEIF and HEVC extensions</td><td>HEIF is free. HEVC costs $0.99 in the US Microsoft Store.</td><td>Viewing HEIC in Windows apps. The file stays HEIC, so many sites still reject it.</td></tr>' +
+      '<tr><td>Save as JPEG from Photos or Paint</td><td>Free, after you install the extensions</td><td>A few photos. You convert one file at a time.</td></tr>' +
+      '<tr><td>Download from iCloud.com as Most Compatible</td><td>Free, with iCloud Photos</td><td>Photos that already sit in your iCloud library.</td></tr>' +
+      '<tr><td>Convert HEIC to JPG in your browser</td><td>Free</td><td>Photos you already have, in bulk. Nothing to install, and the photos stay on your device.</td></tr>' +
       '</tbody></table></div>' +
       '<h2 id="convert">How to convert HEIC to JPG in your browser</h2>' +
       '<ol>' +
@@ -32,7 +37,8 @@ module.exports = [
       '<li>Click <em>Convert to JPG</em>.</li>' +
       '<li>Download each JPG, or download all of them as one ZIP.</li>' +
       '</ol>' +
-      '<p>Under the result, <em>More options</em> lets you save the same photos as PNG or WebP without adding them again. If you need a lossless copy for editing, use <a href="/heic-to-png">HEIC to PNG</a>. If the JPG is too large to send, run it through <a href="/compress-image">Compress Image</a>.</p>' +
+      '<figure><img src="/blog-img/heic-to-jpg-result.webp" width="1068" height="805" loading="lazy" alt="HEIC to JPG result screen with two converted photos, a Download all ZIP button, Save as PNG and Save as WebP options, and next step links"><figcaption>The result screen after converting two test photos. Each file has its own Download button, and Download all gives one ZIP.</figcaption></figure>' +
+      '<p>Under the result, <em>More options</em> lets you save the same photos as PNG or WebP without adding them again. If you need a lossless copy for editing, use <a href="/heic-to-png">HEIC to PNG</a>. If the JPG is too large to send, run it through <a href="/compress-image">Compress Image</a>, or read our guide to <a href="/blog/compress-image-to-100kb">compressing an image to 100 KB</a>.</p>' +
       '<h2 id="iphone">Stop getting HEIC from your iPhone</h2>' +
       '<p>You have two settings, and they do different jobs.</p>' +
       '<ul>' +
@@ -41,8 +47,18 @@ module.exports = [
       '</ul>' +
       '<p>Most Compatible makes files larger, so your storage fills faster. The Automatic transfer setting keeps the small files on the phone and gives your PC a JPG.</p>' +
       '<h2 id="extensions">Opening HEIC with Windows extensions</h2>' +
-      '<p>Windows reads HEIC through two Microsoft Store add-ons: HEIF Image Extensions and HEVC Video Extensions. HEIC photos use HEVC compression, so the image add-on needs the video add-on as well. The HEVC extension may cost a small fee, and some device makers include a free version.</p>' +
-      '<p>This route only helps you view the photo. The file stays HEIC, so a website or app that rejects HEIC still rejects it. Converting to JPG fixes that for every app.</p>' +
+      '<p>Windows reads HEIC through two Microsoft Store add-ons: <a href="https://apps.microsoft.com/detail/9PMMSR1CGPWG" rel="noopener" target="_blank">HEIF Image Extensions</a> and <a href="https://apps.microsoft.com/detail/9nmzlz57r3t7" rel="noopener" target="_blank">HEVC Video Extensions</a>. HEIC photos use HEVC compression, so you need both. HEIF Image Extensions is free. HEVC Video Extensions costs $0.99 in the US Microsoft Store, and the price can differ in other countries.</p>' +
+      '<p>Some device makers include a free version, listed as HEVC Video Extensions from Device Manufacturer. This route only helps you view the photo. The file stays HEIC, so a website or app that rejects HEIC still rejects it. Converting to JPG fixes that for every app.</p>' +
+      '<h2 id="other">Other ways to convert a HEIC photo</h2>' +
+      '<ul>' +
+      '<li><b>Photos app.</b> After you install the extensions, open the photo in Photos, select the three-dot menu, choose <em>Save as</em> and pick JPEG. Menu names can differ between versions of the app.</li>' +
+      '<li><b>Paint.</b> Right-click the photo, choose <em>Open with</em>, then <em>Paint</em>. Select <em>File</em>, then <em>Save as</em>, then <em>JPEG picture</em>.</li>' +
+      '<li><b>Apple iCloud.</b> In iCloud Photos on the web, select a photo and choose Download. Apple describes the Most Compatible option as JPEG for photos, and Unmodified Original as the file in its captured format.</li>' +
+      '<li><b>Desktop apps.</b> CopyTrans HEIC for Windows and iMazing HEIC Converter add a convert option to your PC. You install software, so check each licence and download it only from the maker site.</li>' +
+      '</ul>' +
+      '<p>Photos and Paint convert one file at a time. For a folder of photos, a batch tool saves time.</p>' +
+      '<h2 id="versions">Windows 10 or Windows 11</h2>' +
+      '<p>Both versions get the add-ons from the Microsoft Store, so the steps above match. Microsoft ended support for Windows 10 on 14 October 2025, which means that version no longer receives security updates. If your PC still runs Windows 10, a browser converter lets you handle HEIC photos without installing more software on it.</p>' +
       '<h2 id="changes">What changes after the conversion</h2>' +
       '<ul>' +
       '<li><b>File size.</b> A JPG is often larger than the HEIC it came from. The Quality choice lets you trade size for detail.</li>' +
@@ -57,13 +73,17 @@ module.exports = [
       ['Why can I not open HEIC files on Windows?', 'Windows needs the HEIF Image Extensions and the HEVC Video Extensions from the Microsoft Store to read HEIC. Without them, many apps and sites cannot open the file. Converting the photo to JPG avoids the problem.'],
       ['What is the quickest way to convert HEIC to JPG?', 'Open HEIC to JPG, add your photos and click Convert to JPG. The conversion runs in your browser, so you need no software and the photos are not uploaded.'],
       ['Can I convert many HEIC photos at once?', 'Yes. Add as many photos as you like. The tool gives you each JPG, or all of them in one ZIP file.'],
+      ['Is it free to open HEIC on Windows?', 'HEIF Image Extensions is free, but HEIC photos also need HEVC Video Extensions, which costs $0.99 in the US Microsoft Store. Converting the photos to JPG in your browser is free.'],
       ['How do I make my iPhone save JPG instead of HEIC?', 'Go to Settings, Camera, Formats and choose Most Compatible. Alternatively, go to Settings, Photos and set Transfer to Mac or PC to Automatic, so the phone converts photos as it copies them.'],
       ['Does converting HEIC to JPG lose quality?', 'A JPG is a lossy format, so the conversion compresses the photo again. At the High setting the difference is hard to see. Choose HEIC to PNG if you need a lossless copy.'],
       ['Does the converted photo keep its location data?', 'No. The tool writes the JPG from the picture pixels and does not copy EXIF data such as the GPS location or the camera model.']
     ],
     sources: [
       { n: 'Apple Support: Using HEIF or HEVC media on Apple devices', u: 'https://support.apple.com/116944' },
-      { n: 'Microsoft Store: HEIF Image Extensions', u: 'https://apps.microsoft.com/detail/9PMMSR1CGPWG' }
+      { n: 'Apple Support: Download photos and videos from iCloud.com', u: 'https://support.apple.com/guide/icloud-web-only/mmb5dbaf376f/icloud' },
+      { n: 'Microsoft Store: HEIF Image Extensions', u: 'https://apps.microsoft.com/detail/9PMMSR1CGPWG' },
+      { n: 'Microsoft Store: HEVC Video Extensions', u: 'https://apps.microsoft.com/detail/9nmzlz57r3t7' },
+      { n: 'Microsoft Support: Windows 10 support has ended on October 14, 2025', u: 'https://support.microsoft.com/en-us/windows/windows-10-support-ends-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281' }
     ],
     tools: ['heic-to-jpg', 'heic-to-png', 'compress-image', 'resize-image']
   },

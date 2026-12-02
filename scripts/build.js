@@ -83,9 +83,10 @@ function shell(o) {
   const title = o.title.length > 70 ? o.title : o.title;
   const canonical = abs(o.path);
   const ld = (o.jsonld || []).map(j => '<script type="application/ld+json">' + JSON.stringify(j) + '</script>').join('');
+  const OGI = o.ogImage ? SITE + o.ogImage : OG;
   const og = '<meta property="og:type" content="' + (o.ogType || 'website') + '"><meta property="og:site_name" content="' + NAME + '"><meta property="og:title" content="' + esc(o.title) + '"><meta property="og:description" content="' + esc(o.desc) + '"><meta property="og:url" content="' + canonical + '"><meta property="og:locale" content="en_US">' +
-    (OG ? '<meta property="og:image" content="' + OG + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="' + NAME + ' - free online image, PDF, video and file tools">' : '') +
-    '<meta name="twitter:card" content="' + (OG ? 'summary_large_image' : 'summary') + '"><meta name="twitter:title" content="' + esc(o.title) + '"><meta name="twitter:description" content="' + esc(o.desc) + '">' + (OG ? '<meta name="twitter:image" content="' + OG + '">' : '');
+    (OGI ? '<meta property="og:image" content="' + OGI + '"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="' + esc(o.ogAlt || (NAME + ' - free online image, PDF, video and file tools')) + '">' : '') +
+    '<meta name="twitter:card" content="' + (OGI ? 'summary_large_image' : 'summary') + '"><meta name="twitter:title" content="' + esc(o.title) + '"><meta name="twitter:description" content="' + esc(o.desc) + '">' + (OGI ? '<meta name="twitter:image" content="' + OGI + '">' : '');
   const scripts = '<script src="/site-data.js?v=' + V.data + '" defer></script>' + (o.needsTools ? '<script src="/tools.js?v=' + V.tools + '" defer></script>' : '') + '<script src="/app.js?v=' + V.app + '" defer></script>';
   return '<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     '<title>' + esc(title) + '</title>\n<meta name="description" content="' + esc(o.desc) + '">\n<link rel="canonical" href="' + canonical + '">\n' +
@@ -244,21 +245,23 @@ const BLOG_AUTHOR = { '@type': 'Organization', '@id': ORG_ID, name: NAME + ' tea
   POSTS.forEach(p => {
     const pc = [{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: p.title }];
     const tl = p.tools.map(byId).filter(Boolean);
+    const related = (p.related || []).concat(POSTS.map(x => x.slug)).filter((v, i, a) => v !== p.slug && a.indexOf(v) === i).map(sl => POSTS.find(x => x.slug === sl)).filter(Boolean).slice(0, 3);
     const toc = (p.body.match(/<h2 id="[^"]+">.*?<\/h2>/g) || []).map(h => { const m = h.match(/<h2 id="([^"]+)">(.*?)<\/h2>/); return '<li><a href="#' + m[1] + '">' + m[2].replace(/<[^>]+>/g, '') + '</a></li>'; })
-      .concat(['<li><a href="#faq">Frequently asked questions</a></li>', (p.sources && p.sources.length) ? '<li><a href="#sources">Sources</a></li>' : '']).join('');
+      .concat(['<li><a href="#faq">Frequently asked questions</a></li>', (p.sources && p.sources.length) ? '<li><a href="#sources">Sources</a></li>' : '', related.length ? '<li><a href="#related">Related guides</a></li>' : '']).join('');
     const aside = '<aside class="post-aside" aria-label="On this page"><div class="aside-box"><div class="aside-t">On this page</div><ul>' + toc + '</ul></div>' +
       (tl[0] ? '<a class="aside-cta" href="/' + tl[0].slug + '"><b>' + esc(tl[0].n) + '</b><span>Free, private, runs in your browser</span><em>Open the tool &rarr;</em></a>' : '') + '</aside>';
     const body = '<div class="wrap blog-wrap"><div class="post-layout"><article class="prose post">' + breadcrumb(pc) + '<h1>' + esc(p.h1) + '</h1>' +
       '<p class="post-meta">By ' + esc(NAME) + ' team &middot; Published ' + longDate(p.published) + ' &middot; Updated ' + longDate(p.updated) + ' &middot; ' + p.readMin + ' min read</p>' +
-      '<p class="post-lede">' + esc(p.answer) + '</p>' + p.body +
+      '<p class="post-lede">' + esc(p.answer) + '</p><nav class="post-toc" aria-label="In this guide"><div class="aside-t">In this guide</div><ul>' + toc + '</ul></nav>' + p.body +
       '<h2 id="faq">Frequently asked questions</h2>' + p.faq.map(q => '<div class="faq-i"><h3>' + esc(q[0]) + '</h3><p>' + esc(q[1]) + '</p></div>').join('') +
       (p.sources && p.sources.length ? '<h2 id="sources">Sources</h2><ul>' + p.sources.map(s => '<li><a href="' + s.u + '" rel="noopener" target="_blank">' + esc(s.n) + '</a></li>').join('') + '</ul>' : '') +
+      (related.length ? '<h2 id="related">Related guides</h2><ul class="rel-list">' + related.map(r => '<li><a href="/blog/' + r.slug + '">' + esc(r.title) + '</a><span>' + esc(r.meta) + '</span></li>').join('') + '</ul>' : '') +
       '<h2 id="try">Try it free</h2><div class="tools-g" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">' + tl.map(t => toolCard(t, false)).join('') + '</div></article>' + aside + '</div></div>';
     const posting = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.meta, url: abs('/blog/' + p.slug), mainEntityOfPage: { '@type': 'WebPage', '@id': abs('/blog/' + p.slug) }, datePublished: p.published, dateModified: p.updated, inLanguage: 'en', author: BLOG_AUTHOR, publisher: { '@id': ORG_ID }, isPartOf: { '@id': SITE + '/#website' } };
-    if (OG) posting.image = OG;
+    if (p.og) posting.image = SITE + p.og; else if (OG) posting.image = OG;
     const ld = [posting,
       crumbLd([{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: p.title, href: '/blog/' + p.slug }]), faqLd(p.faq)];
-    write('blog/' + p.slug + '/index.html', shell({ title: (p.seoTitle || p.title) + ' | ' + NAME, desc: p.meta, path: '/blog/' + p.slug, body, jsonld: ld, ogType: 'article' }));
+    write('blog/' + p.slug + '/index.html', shell({ title: (p.seoTitle || p.title) + ' | ' + NAME, desc: p.meta, path: '/blog/' + p.slug, body, jsonld: ld, ogType: 'article', ogImage: p.og, ogAlt: p.ogAlt }));
     urls.push({ path: '/blog/' + p.slug, pr: '0.7', lm: p.updated });
   });
 })();
