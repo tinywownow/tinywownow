@@ -4,6 +4,70 @@
 'use strict';
 module.exports = [
   {
+    slug: 'open-heic-files-on-windows',
+    title: 'How to Open HEIC Files on Windows, and Convert Them to JPG',
+    seoTitle: 'Open HEIC Files on Windows: 4 Free Ways',
+    h1: 'How to open HEIC files on Windows, and convert them to JPG',
+    meta: 'Four free ways to open an iPhone HEIC photo on Windows: change the iPhone setting, install the extensions, or convert HEIC to JPG in your browser.',
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    readMin: 5,
+    answer: 'To open an iPhone HEIC photo on Windows, convert it to JPG. Open HEIC to JPG, add your photos, click Convert to JPG and download the files. The conversion runs in your browser, so the photos are not uploaded. To stop the problem at its source, set the iPhone camera to Most Compatible.',
+    body:
+      '<h2 id="what">What a HEIC file is</h2>' +
+      '<p>HEIC is the photo format that iPhones and iPads use by default. It stores a photo in the HEIF container and compresses it with HEVC. Apple says the High Efficiency setting saves storage while keeping the same visual quality, which is why your iPhone uses it.</p>' +
+      '<p>The trouble starts when you leave the Apple world. Many Windows apps, websites and upload forms do not accept HEIC. A photo that looks fine on your phone then fails to open or upload on a PC.</p>' +
+      '<h2 id="ways">Four ways to open HEIC photos</h2>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Cost</th><th>Best for</th></tr></thead><tbody>' +
+      '<tr><td>Set the iPhone camera to Most Compatible</td><td>Free</td><td>Future photos only. The phone saves JPG from now on.</td></tr>' +
+      '<tr><td>Set Transfer to Mac or PC to Automatic</td><td>Free</td><td>Copying photos by cable. The phone converts them to JPG as they transfer.</td></tr>' +
+      '<tr><td>Install the HEIF and HEVC extensions</td><td>Free or paid, depending on the extension</td><td>Viewing HEIC in Windows apps. The file stays HEIC, so many sites still reject it.</td></tr>' +
+      '<tr><td>Convert HEIC to JPG in your browser</td><td>Free</td><td>Photos you already have. Nothing to install, and the photos stay on your device.</td></tr>' +
+      '</tbody></table></div>' +
+      '<h2 id="convert">How to convert HEIC to JPG in your browser</h2>' +
+      '<ol>' +
+      '<li>Open <a href="/heic-to-jpg">HEIC to JPG</a>.</li>' +
+      '<li>Add your photos. You can add many at once, and the tool also reads .heif and .hif files.</li>' +
+      '<li>Choose a Quality: High, Balanced or Smaller file.</li>' +
+      '<li>Click <em>Convert to JPG</em>.</li>' +
+      '<li>Download each JPG, or download all of them as one ZIP.</li>' +
+      '</ol>' +
+      '<p>Under the result, <em>More options</em> lets you save the same photos as PNG or WebP without adding them again. If you need a lossless copy for editing, use <a href="/heic-to-png">HEIC to PNG</a>. If the JPG is too large to send, run it through <a href="/compress-image">Compress Image</a>.</p>' +
+      '<h2 id="iphone">Stop getting HEIC from your iPhone</h2>' +
+      '<p>You have two settings, and they do different jobs.</p>' +
+      '<ul>' +
+      '<li><b>Camera format.</b> Go to Settings, then Camera, then Formats, and choose <em>Most Compatible</em>. The camera then saves JPG. Photos you took earlier stay HEIC.</li>' +
+      '<li><b>Transfer setting.</b> Go to Settings, then Photos, and under <em>Transfer to Mac or PC</em> choose <em>Automatic</em>. The phone keeps shooting HEIC but converts the photos when you copy them to a computer.</li>' +
+      '</ul>' +
+      '<p>Most Compatible makes files larger, so your storage fills faster. The Automatic transfer setting keeps the small files on the phone and gives your PC a JPG.</p>' +
+      '<h2 id="extensions">Opening HEIC with Windows extensions</h2>' +
+      '<p>Windows reads HEIC through two Microsoft Store add-ons: HEIF Image Extensions and HEVC Video Extensions. HEIC photos use HEVC compression, so the image add-on needs the video add-on as well. The HEVC extension may cost a small fee, and some device makers include a free version.</p>' +
+      '<p>This route only helps you view the photo. The file stays HEIC, so a website or app that rejects HEIC still rejects it. Converting to JPG fixes that for every app.</p>' +
+      '<h2 id="changes">What changes after the conversion</h2>' +
+      '<ul>' +
+      '<li><b>File size.</b> A JPG is often larger than the HEIC it came from. The Quality choice lets you trade size for detail.</li>' +
+      '<li><b>Metadata.</b> The tool writes the JPG from the picture pixels, so it does not copy the original EXIF data, such as the GPS location. That helps when you share photos, and it matters if you need the shooting date inside the file.</li>' +
+      '<li><b>Rotation.</b> The tool applies the photo orientation, so portrait shots come out upright.</li>' +
+      '<li><b>Wrong file names.</b> The tool reads the file contents, so a JPG that an app renamed to .HEIC still converts.</li>' +
+      '<li><b>Huge photos.</b> The tool stops at 100 megapixels and tells you which file it skipped.</li>' +
+      '</ul>' +
+      '<h2 id="privacy">Do my photos upload?</h2>' +
+      '<p>No. HEIC to JPG decodes and converts the photos in your browser, on your device. The first conversion downloads a small decoder library, and your photos never travel with it. You can confirm this in the Network tab of your browser developer tools.</p>',
+    faq: [
+      ['Why can I not open HEIC files on Windows?', 'Windows needs the HEIF Image Extensions and the HEVC Video Extensions from the Microsoft Store to read HEIC. Without them, many apps and sites cannot open the file. Converting the photo to JPG avoids the problem.'],
+      ['What is the quickest way to convert HEIC to JPG?', 'Open HEIC to JPG, add your photos and click Convert to JPG. The conversion runs in your browser, so you need no software and the photos are not uploaded.'],
+      ['Can I convert many HEIC photos at once?', 'Yes. Add as many photos as you like. The tool gives you each JPG, or all of them in one ZIP file.'],
+      ['How do I make my iPhone save JPG instead of HEIC?', 'Go to Settings, Camera, Formats and choose Most Compatible. Alternatively, go to Settings, Photos and set Transfer to Mac or PC to Automatic, so the phone converts photos as it copies them.'],
+      ['Does converting HEIC to JPG lose quality?', 'A JPG is a lossy format, so the conversion compresses the photo again. At the High setting the difference is hard to see. Choose HEIC to PNG if you need a lossless copy.'],
+      ['Does the converted photo keep its location data?', 'No. The tool writes the JPG from the picture pixels and does not copy EXIF data such as the GPS location or the camera model.']
+    ],
+    sources: [
+      { n: 'Apple Support: Using HEIF or HEVC media on Apple devices', u: 'https://support.apple.com/116944' },
+      { n: 'Microsoft Store: HEIF Image Extensions', u: 'https://apps.microsoft.com/detail/9PMMSR1CGPWG' }
+    ],
+    tools: ['heic-to-jpg', 'heic-to-png', 'compress-image', 'resize-image']
+  },
+  {
     slug: 'convert-excel-to-csv',
     title: 'How to Convert Excel to CSV Without Losing Data',
     seoTitle: 'Convert Excel to CSV: What You Keep and Lose',
