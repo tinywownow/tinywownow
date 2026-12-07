@@ -175,6 +175,8 @@ const CSS = `
 .tf-list{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
 .tf-row{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px}
 .tf-ic{width:36px;height:36px;border-radius:10px;background:var(--sagebg);color:var(--sage3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.7rem;font-weight:800}
+.tf-ic.pic{width:52px;height:52px;overflow:hidden}
+.tf-ic img{width:100%;height:100%;object-fit:cover}
 .tf-nm{flex:1;min-width:0;font-weight:600;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tf-nm span{display:block;font-weight:400;font-size:.75rem;color:var(--text3)}
 .tf-btn{width:30px;height:30px;border-radius:8px;background:var(--surface2);color:var(--text2);font-size:.85rem;flex-shrink:0}
@@ -203,6 +205,34 @@ function injectCss() {
   const s = document.createElement('style'); s.id = 'tf-css'; s.textContent = CSS; document.head.appendChild(s);
 }
 const UP_ICO = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></svg>';
+
+/* Small previews in the file list. Photos are decoded one at a time so a long list does not stall the page. */
+const THUMBS = new WeakMap();
+let thumbChain = Promise.resolve();
+const isPic = f => /\.(jpe?g|png|webp|gif|bmp|heic|heif|hif)$/i.test(f.name);
+async function makeThumb(f) {
+  let src;
+  if (/\.(heic|heif|hif)$/i.test(f.name)) { await loadScript('/heic.js'); src = await window.TWNHeic.toCanvas(f); }
+  else src = await createImageBitmap(f);
+  const size = 120, side = Math.min(src.width, src.height), c = document.createElement('canvas');
+  c.width = c.height = size;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, size, size);
+  x.drawImage(src, (src.width - side) / 2, (src.height - side) / 2, side, side, 0, 0, size, size);
+  if (src.close) src.close();
+  return c.toDataURL('image/jpeg', 0.8);
+}
+function thumb(f, stillListed) {
+  if (!THUMBS.has(f)) {
+    const p = thumbChain.then(() => new Promise(r => setTimeout(r, 0))).then(() => {
+      if (!stillListed()) { THUMBS.delete(f); return null; }
+      return makeThumb(f);
+    }).catch(() => null);
+    thumbChain = p;
+    THUMBS.set(f, p);
+  }
+  return THUMBS.get(f);
+}
 
 function render(ui, t) {
   injectCss();
@@ -242,6 +272,15 @@ function render(ui, t) {
       <div class="tf-nm">${esc(f.name)}<span>${fmtSize(f.size)}</span></div>
       ${cfg.sortable && files.length > 1 ? `<button class="tf-btn" data-up="${i}" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="tf-btn" data-dn="${i}" aria-label="Move down" ${i === files.length - 1 ? 'disabled' : ''}>↓</button>` : ''}
       <button class="tf-btn rm" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('');
+    [...list.children].forEach((row, i) => {
+      const f = files[i];
+      if (!isPic(f)) return;
+      const box = row.querySelector('.tf-ic');
+      box.classList.add('pic');
+      thumb(f, () => files.includes(f)).then(url => {
+        if (url && box.isConnected) box.innerHTML = `<img src="${url}" alt="">`;
+      });
+    });
     go.disabled = files.length < (cfg.min || 1);
     if (cfg.onFiles) cfg.onFiles(files, o);
   }
