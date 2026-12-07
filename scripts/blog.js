@@ -4,6 +4,75 @@
 'use strict';
 module.exports = [
   {
+    slug: 'convert-heic-to-pdf',
+    title: 'How to Convert HEIC Photos to PDF on Windows',
+    seoTitle: 'HEIC to PDF on Windows, Without Uploading',
+    h1: 'How to Convert HEIC Photos to PDF on Windows',
+    meta: 'Turn iPhone HEIC photos into one PDF on Windows. Set the page order and size, with no upload, plus the built-in Print to PDF and iPhone methods.',
+    og: '/blog-img/convert-heic-to-pdf-og.png',
+    ogAlt: 'HEIC photos to one PDF file on Windows. Free converter from TinyWow Now.',
+    related: ['open-heic-files-on-windows'],
+    author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
+    published: '2026-12-07',
+    updated: '2026-12-07',
+    readMin: 5,
+    answer: 'To convert HEIC photos to PDF, open JPG to PDF, add your HEIC files, put them in order with the arrows and click Create PDF. You get one PDF with one photo on each page. The tool works in your browser, so the photos do not upload.',
+    body:
+      '<h2 id="why">When a PDF beats separate photos</h2>' +
+      '<p>Many forms ask for one document: expense claims, rental applications, homework and insurance reports. Loose HEIC files often fail there, because the site cannot read the format. One PDF opens on almost any computer and keeps your pages in order.</p>' +
+      '<h2 id="ways">Three ways to make the PDF</h2>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>You need</th><th>Best for</th></tr></thead><tbody>' +
+      '<tr><td>JPG to PDF in your browser</td><td>Any modern browser</td><td>Several HEIC photos in a chosen order, with nothing to install</td></tr>' +
+      '<tr><td>Microsoft Print to PDF</td><td>Windows, plus the HEIF and HEVC extensions</td><td>People who already open HEIC photos on their PC</td></tr>' +
+      '<tr><td>Files app on the iPhone</td><td>The photos on your phone</td><td>Making the PDF before the photos reach a computer</td></tr>' +
+      '</tbody></table></div>' +
+      '<h2 id="steps">How to convert HEIC to PDF in your browser</h2>' +
+      '<ol>' +
+      '<li>Open <a href="/jpg-to-pdf">JPG to PDF</a>. Despite the name, it also reads HEIC, HEIF and HIF files.</li>' +
+      '<li>Add all your photos at once.</li>' +
+      '<li>Use the up and down arrows beside each file to set the page order.</li>' +
+      '<li>Choose a Page size: <em>A4</em> or <em>Same size as each image</em>.</li>' +
+      '<li>Click <em>Create PDF</em> and download images.pdf.</li>' +
+      '</ol>' +
+      '<figure><img src="/blog-img/heic-to-pdf-order.webp" width="1068" height="415" loading="lazy" alt="JPG to PDF tool with three HEIC files listed, up and down arrows beside each, a Page size option set to A4 and a Create PDF button"><figcaption>Three HEIC test files, ready to convert. The arrows set which photo becomes page one.</figcaption></figure>' +
+      '<h2 id="test">What we got in our test</h2>' +
+      '<p>On 7 December 2026 we added three HEIC test pictures: two wide and one tall. We added them in the wrong order and fixed it with one click on an arrow. The A4 setting gave three pages, and each page turned to match its picture.</p>' +
+      '<figure><img src="/blog-img/heic-to-pdf-result-pages.webp" width="1260" height="481" loading="lazy" alt="The three pages of the finished PDF: a landscape page numbered 1, a portrait page numbered 2 and a landscape page numbered 3, each with a white margin"><figcaption>The real pages from our test PDF. Pages 1 and 3 are landscape, and page 2 is portrait.</figcaption></figure>' +
+      '<p>The three HEIC files added up to 29 KB, and the PDF came to 168 KB. Your photos hold far more detail than our drawings, so your numbers will differ. Still, expect the PDF to be larger than the HEIC files.</p>' +
+      '<h2 id="size">A4 or same size as each image?</h2>' +
+      '<p>Choose A4 if anyone will print the file or if a form expects a normal document. The tool fits each photo inside the page with a small margin.</p>' +
+      '<p>Same size as each image removes the margin, but the pages can become huge. It counts one pixel as one PDF point, so our 1600 by 1200 picture became a page about 22 by 17 inches. That looks fine on a screen and awkward on paper.</p>' +
+      '<h2 id="windows">The built-in Windows method</h2>' +
+      '<p>Windows can print photos into a PDF without any website. It needs to open HEIC first, which means the <a href="/blog/open-heic-files-on-windows">HEIF and HEVC extensions</a>.</p>' +
+      '<ol>' +
+      '<li>Select the photos in File Explorer.</li>' +
+      '<li>Right-click them and choose <em>Print</em>.</li>' +
+      '<li>Set the printer to <em>Microsoft Print to PDF</em>.</li>' +
+      '<li>Pick <em>Full page photo</em>, click <em>Print</em> and name the file.</li>' +
+      '</ol>' +
+      '<p>Check the preview before you save, because the print window decides the order and may crop a photo to fit.</p>' +
+      '<h2 id="iphone">Making the PDF on the iPhone</h2>' +
+      '<p>Save the photos to the Files app first. In Files, select the photos, open the More menu and choose <em>Create PDF</em>. Menu names can differ between iOS versions.</p>' +
+      '<h2 id="smaller">If the PDF is too large to send</h2>' +
+      '<p>Shrink the photos before you build the PDF. Run them through <a href="/compress-image">Compress Image</a>, which accepts HEIC and gives you JPG files. Then add those JPG files to JPG to PDF. If you only need JPG pictures and no document, use <a href="/heic-to-jpg">HEIC to JPG</a>.</p>' +
+      '<h2 id="privacy">Do the photos leave your computer?</h2>' +
+      '<p>No. In our test, the page downloaded its code and fonts, and sent no upload request with the photos. The browser reads each HEIC file, turns it into a JPG in memory and writes the PDF on your device.</p>',
+    faq: [
+      ['Can I put several HEIC photos into one PDF?', 'Yes. Add all of them to JPG to PDF at once. Each photo gets its own page, in the order of the list.'],
+      ['Do I need to convert HEIC to JPG first?', 'No. JPG to PDF reads HEIC files and converts them for you while it builds the PDF.'],
+      ['Can I change the page order?', 'Yes. Use the up and down arrows beside each file before you click Create PDF.'],
+      ['Why is my PDF larger than the HEIC photos?', 'HEIC compresses photos better than JPG, and the PDF stores them as JPG. Compress the photos first if you need a smaller file.'],
+      ['Can I put two photos on one page?', 'Not with this tool, which places one photo on each page. The Windows print window offers layouts with several photos per sheet.'],
+      ['Does the tool add a watermark?', 'No. The PDF holds only your photos.']
+    ],
+    sources: [
+      { n: 'Apple Support: Using HEIF or HEVC media on Apple devices', u: 'https://support.apple.com/116944' },
+      { n: 'Microsoft Store: HEIF Image Extensions', u: 'https://apps.microsoft.com/detail/9PMMSR1CGPWG' },
+      { n: 'Laptop Mag: Combine multiple images into one PDF on Windows 11', u: 'https://laptopmag.com/how-to/combine-multiple-images-into-one-pdf-on-windows-11-a-step-by-step-guide' }
+    ],
+    tools: ['jpg-to-pdf', 'heic-to-jpg', 'compress-image', 'merge-pdf']
+  },
+  {
     slug: 'open-heic-files-on-windows',
     title: 'How to Open HEIC Files on Windows, and Convert Them to JPG',
     seoTitle: 'Open HEIC on Windows and Convert Them to JPG',
@@ -14,7 +83,7 @@ module.exports = [
     related: ['compress-image-to-100kb'],
     author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
     published: '2026-12-03',
-    updated: '2026-12-03',
+    updated: '2026-12-07',
     readMin: 6,
     answer: 'To open an iPhone HEIC photo on Windows, convert it to JPG. Open HEIC to JPG, add your photos, click Convert to JPG and download the files. The conversion runs in your browser, so the photos are not uploaded. To stop the problem at its source, set the iPhone camera to Most Compatible.',
     body:
@@ -39,7 +108,7 @@ module.exports = [
       '<li>Download each JPG, or download all of them as one ZIP.</li>' +
       '</ol>' +
       '<figure><img src="/blog-img/heic-to-jpg-result.webp" width="1068" height="805" loading="lazy" alt="HEIC to JPG result screen with two converted photos, a Download all ZIP button, Save as PNG and Save as WebP options, and next step links"><figcaption>The result screen after converting two test photos. Each file has its own Download button, and Download all gives one ZIP.</figcaption></figure>' +
-      '<p>Under the result, <em>More options</em> lets you save the same photos as PNG or WebP without adding them again. If you need a lossless copy for editing, use <a href="/heic-to-png">HEIC to PNG</a>. If the JPG is too large to send, run it through <a href="/compress-image">Compress Image</a>, or read our guide to <a href="/blog/compress-image-to-100kb">compressing an image to 100 KB</a>.</p>' +
+      '<p>Under the result, <em>More options</em> lets you save the same photos as PNG or WebP without adding them again. If you need a lossless copy for editing, use <a href="/heic-to-png">HEIC to PNG</a>. If the JPG is too large to send, run it through <a href="/compress-image">Compress Image</a>, or read our guide to <a href="/blog/compress-image-to-100kb">compressing an image to 100 KB</a>. If a form wants one document, see <a href="/blog/convert-heic-to-pdf">how to convert HEIC photos to PDF</a>.</p>' +
       '<h2 id="iphone">Stop getting HEIC from your iPhone</h2>' +
       '<p>You have two settings, and they do different jobs.</p>' +
       '<ul>' +
