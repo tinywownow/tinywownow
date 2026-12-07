@@ -23,6 +23,7 @@ const TOOLS = [
   { id: 'pdf-to-word', c: 'pdf', n: 'PDF to Word', d: 'Extract PDF text into an editable Word file' },
   { id: 'pdf-to-jpg', c: 'pdf', n: 'PDF to JPG', d: 'Convert each PDF page to a JPG image' },
   { id: 'jpg-to-pdf', c: 'pdf', n: 'JPG to PDF', d: 'Convert JPG images into a PDF file' },
+  { id: 'heic-to-pdf', c: 'pdf', n: 'HEIC to PDF', d: 'Turn iPhone HEIC photos into one PDF' },
   { id: 'word-to-pdf', c: 'pdf', n: 'Word to PDF', d: 'Turn the text of a Word file into a PDF' },
   { id: 'pdf-to-png', c: 'pdf', n: 'PDF to PNG', d: 'Convert PDF pages to PNG images' },
   { id: 'pdf-to-excel', c: 'pdf', n: 'PDF to Excel', d: 'Pull simple tables from PDF into Excel' },

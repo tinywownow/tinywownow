@@ -137,25 +137,47 @@ module.exports = {
   },
   'jpg-to-pdf': {
     title: 'JPG to PDF Converter, Free Online',
-    meta: 'Turn JPG, PNG and WebP images into one PDF. Reorder pages, fit to A4 or keep the image size. Free and private, with no sign-up.',
-    answer: 'JPG to PDF combines one or more images into a single PDF, with one image per page. You can place each image on an A4 page or keep its own size, and you can reorder the pages before you create the file.',
-    steps: ['Add your images (JPG, PNG, WebP, GIF or BMP).', 'Set the page order and choose A4 or same-size pages.', 'Click Create PDF, then download images.pdf.'],
+    meta: 'Turn JPG, PNG, WebP and HEIC images into one PDF. Reorder pages, choose A4, US Letter or image size. Free and private, with no sign-up.',
+    answer: 'JPG to PDF combines one or more images into a single PDF, with one image per page. It also reads iPhone HEIC photos. Choose A4, US Letter or the size of each image. You can reorder the pages before you create the file.',
+    steps: ['Add your images (JPG, PNG, WebP, GIF, BMP or HEIC).', 'Set the page order and choose A4, US Letter or same-size pages.', 'Click Create PDF, then download images.pdf.'],
     use: ['You need to send photographed documents as one file.', 'A form asks for a PDF, but you only have photos.', 'You want to turn a set of screenshots into a printable document.'],
     tips: [
-      'Choose A4 pages for printing and same-size pages when each image should keep its own proportions.',
+      'Choose A4 or US Letter pages for printing and same-size pages when each image should keep its own proportions.',
       'Arrange the images before you click Create PDF. Pages follow the order in the list.',
       'The PDF grows to about the size of your images added together, so shrink big photos first with <a href="/compress-image">Compress Image</a>.',
       'Photographing a document? Crop away the table and background first with <a href="/crop-image">Crop Image</a>.'
     ],
-    limits: ['The PDF holds your images as pictures, so the text inside photos stays unsearchable until you run OCR PDF.', 'The tool converts non-JPG images to PNG inside the PDF to keep transparency and quality.', 'Many large photos depend on your device memory.'],
+    limits: ['The PDF holds your images as pictures, so the text inside photos stays unsearchable until you run OCR PDF.', 'The tool turns HEIC photos into JPG, and stores PNG, WebP, GIF and BMP images as PNG inside the PDF.', 'Many large photos depend on your device memory.'],
     faq: [
-      ['Which image formats can I use?', 'Use JPG, PNG, WebP, GIF or BMP. The tool converts non-JPG images to PNG inside the PDF, so transparency and quality stay intact.'],
+      ['Which image formats can I use?', 'Use JPG, PNG, WebP, GIF, BMP or HEIC. HEIC photos go into the PDF as JPG. PNG, WebP, GIF and BMP images go in as PNG, so transparency stays intact.'],
       ['Can I put many images in one PDF?', 'Yes. Add as many as you like. Each image becomes its own page, in the order shown.'],
       ['Does the PDF reduce my image quality?', 'No. The tool embeds JPG images as they are, so their quality does not drop.'],
       ['Can I search the text in my photos?', 'Not at first. The PDF holds pictures, not text. Run OCR PDF on the result to make it searchable.']
     ],
     next: [['ocr-pdf', 'Make a photographed document searchable.'], ['merge-pdf', 'Combine the new PDF with other files.'], ['compress-pdf', 'Shrink a photo-heavy PDF for email.']],
-    io: ['JPG, PNG, WebP', 'PDF']
+    io: ['JPG, PNG, WebP, HEIC', 'PDF']
+  },
+  'heic-to-pdf': {
+    title: 'HEIC to PDF Converter, Free Online',
+    meta: 'Convert HEIC to PDF in your browser. Put iPhone photos in order and choose A4, US Letter or image size. Free, with no upload and no sign-up.',
+    answer: 'HEIC to PDF turns iPhone HEIC photos into one PDF, with one photo on each page. It runs in your browser, so the photos do not upload. You can set the page order and choose A4, US Letter or same-size pages.',
+    steps: ['Add your HEIC photos.', 'Set the page order and choose a page size.', 'Click Create PDF, then download images.pdf.'],
+    use: ['A form asks for a PDF, but your iPhone saved HEIC photos.', 'You need to send photographed receipts as one file.', 'Someone on Windows cannot open the photos you want to share.'],
+    tips: [
+      'Choose A4 or US Letter pages if anyone will print the file.',
+      'Arrange the photos before you click Create PDF. Pages follow the order in the list.',
+      'Shrink big photos first with <a href="/compress-image">Compress Image</a> if the PDF must be small.',
+      'Read our guide to <a href="/blog/convert-heic-to-pdf">converting HEIC to PDF on Windows</a> for the built-in methods.'
+    ],
+    limits: ['The PDF holds your photos as pictures, so the text inside them stays unsearchable until you run OCR PDF.', 'The tool turns each HEIC photo into a high quality JPG, so the PDF is larger than the HEIC files.', 'The tool rejects a photo over 100 megapixels, and many large photos depend on your device memory.'],
+    faq: [
+      ['How do I convert HEIC to PDF?', 'Add your HEIC photos, set the order and click Create PDF. The PDF downloads with one photo on each page.'],
+      ['Is HEIC to PDF free?', 'Yes. The tool is free, needs no account and adds no watermark.'],
+      ['Do my photos upload?', 'No. Your browser reads the photos and writes the PDF on your device.'],
+      ['Does the PDF keep the location data?', 'No. The tool writes each page from the picture pixels, so it does not copy the GPS location or camera details.']
+    ],
+    next: [['compress-pdf', 'Shrink the PDF for email.'], ['heic-to-jpg', 'Get separate JPG photos instead.'], ['merge-pdf', 'Add the new PDF to other files.']],
+    io: ['HEIC', 'PDF']
   },
   'word-to-pdf': {
     title: 'Word to PDF Converter (Text Only)',

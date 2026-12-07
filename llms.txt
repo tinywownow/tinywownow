@@ -6,7 +6,7 @@
 - Price: free, no account needed
 - Privacy: files are processed locally in the browser and are never uploaded to a server
 - Popular tool: image compressor for JPG, PNG and WebP at https://www.tinywownow.com/compress-image
-- Number of tools: 55
+- Number of tools: 56
 - Contact: tinywownow@gmail.com
 
 ## PDF Tools
@@ -17,6 +17,7 @@
 - [PDF to Word](https://www.tinywownow.com/pdf-to-word): Extract PDF text into an editable Word file
 - [PDF to JPG](https://www.tinywownow.com/pdf-to-jpg): Convert each PDF page to a JPG image
 - [JPG to PDF](https://www.tinywownow.com/jpg-to-pdf): Convert JPG images into a PDF file
+- [HEIC to PDF](https://www.tinywownow.com/heic-to-pdf): Turn iPhone HEIC photos into one PDF
 - [Word to PDF](https://www.tinywownow.com/word-to-pdf): Turn the text of a Word file into a PDF
 - [PDF to PNG](https://www.tinywownow.com/pdf-to-png): Convert PDF pages to PNG images
 - [PDF to Excel](https://www.tinywownow.com/pdf-to-excel): Pull simple tables from PDF into Excel
@@ -75,7 +76,7 @@
 - [Text Reverser](https://www.tinywownow.com/text-reverser): Reverse text, words or lines easily
 
 ## Blog
-- [How to Convert HEIC Photos to PDF on Windows](https://www.tinywownow.com/blog/convert-heic-to-pdf): To convert HEIC photos to PDF, open JPG to PDF, add your HEIC files, put them in order with the arrows and click Create PDF. You get one PDF with one photo on each page. The tool works in your browser, so the photos do not upload.
+- [How to Convert HEIC to PDF on Windows](https://www.tinywownow.com/blog/convert-heic-to-pdf): To convert HEIC to PDF on Windows, open our free HEIC to PDF tool, and add your photos. Set the order with the arrows, then click Create PDF. You get one PDF with one photo on each page. The tool works in your browser, so the photos do not upload.
 - [How to Open HEIC Files on Windows, and Convert Them to JPG](https://www.tinywownow.com/blog/open-heic-files-on-windows): To open an iPhone HEIC photo on Windows, convert it to JPG. Open HEIC to JPG, add your photos, click Convert to JPG and download the files. The conversion runs in your browser, so the photos are not uploaded. To stop the problem at its source, set the iPhone camera to Most Compatible.
 - [How to Convert Excel to CSV Without Losing Data](https://www.tinywownow.com/blog/convert-excel-to-csv): To convert Excel to CSV, open XLS Converter, add your workbook, choose CSV and download the result. A CSV holds one sheet and stores values instead of formulas, so the tool saves each sheet as its own file. Check dates, formatted numbers and leading zeros before you import the result.
 - [How to Compress a Video for Email](https://www.tinywownow.com/blog/compress-video-for-email): To compress a video for email, check your limit first. Gmail allows up to 25 MB of attachments for personal accounts. Then lower the resolution and raise the compression until the file fits with room to spare. Compress Video on TinyWow Now does this in your browser, so your video never uploads.

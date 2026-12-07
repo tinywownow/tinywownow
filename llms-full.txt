@@ -172,20 +172,20 @@ A: Choose JPG for pages with photos, because the files stay smaller. Choose PNG 
 
 ## JPG to PDF
 URL: https://www.tinywownow.com/jpg-to-pdf
-JPG to PDF combines one or more images into a single PDF, with one image per page. You can place each image on an A4 page or keep its own size, and you can reorder the pages before you create the file.
+JPG to PDF combines one or more images into a single PDF, with one image per page. It also reads iPhone HEIC photos. Choose A4, US Letter or the size of each image. You can reorder the pages before you create the file.
 
 How to use:
-1. Add your images (JPG, PNG, WebP, GIF or BMP).
-2. Set the page order and choose A4 or same-size pages.
+1. Add your images (JPG, PNG, WebP, GIF, BMP or HEIC).
+2. Set the page order and choose A4, US Letter or same-size pages.
 3. Click Create PDF, then download images.pdf.
 
 Limits:
 - The PDF holds your images as pictures, so the text inside photos stays unsearchable until you run OCR PDF.
-- The tool converts non-JPG images to PNG inside the PDF to keep transparency and quality.
+- The tool turns HEIC photos into JPG, and stores PNG, WebP, GIF and BMP images as PNG inside the PDF.
 - Many large photos depend on your device memory.
 
 Q: Which image formats can I use?
-A: Use JPG, PNG, WebP, GIF or BMP. The tool converts non-JPG images to PNG inside the PDF, so transparency and quality stay intact.
+A: Use JPG, PNG, WebP, GIF, BMP or HEIC. HEIC photos go into the PDF as JPG. PNG, WebP, GIF and BMP images go in as PNG, so transparency stays intact.
 
 Q: Can I put many images in one PDF?
 A: Yes. Add as many as you like. Each image becomes its own page, in the order shown.
@@ -195,6 +195,34 @@ A: No. The tool embeds JPG images as they are, so their quality does not drop.
 
 Q: Can I search the text in my photos?
 A: Not at first. The PDF holds pictures, not text. Run OCR PDF on the result to make it searchable.
+
+---
+
+## HEIC to PDF
+URL: https://www.tinywownow.com/heic-to-pdf
+HEIC to PDF turns iPhone HEIC photos into one PDF, with one photo on each page. It runs in your browser, so the photos do not upload. You can set the page order and choose A4, US Letter or same-size pages.
+
+How to use:
+1. Add your HEIC photos.
+2. Set the page order and choose a page size.
+3. Click Create PDF, then download images.pdf.
+
+Limits:
+- The PDF holds your photos as pictures, so the text inside them stays unsearchable until you run OCR PDF.
+- The tool turns each HEIC photo into a high quality JPG, so the PDF is larger than the HEIC files.
+- The tool rejects a photo over 100 megapixels, and many large photos depend on your device memory.
+
+Q: How do I convert HEIC to PDF?
+A: Add your HEIC photos, set the order and click Create PDF. The PDF downloads with one photo on each page.
+
+Q: Is HEIC to PDF free?
+A: Yes. The tool is free, needs no account and adds no watermark.
+
+Q: Do my photos upload?
+A: No. Your browser reads the photos and writes the PDF on your device.
+
+Q: Does the PDF keep the location data?
+A: No. The tool writes each page from the picture pixels, so it does not copy the GPS location or camera details.
 
 ---
 

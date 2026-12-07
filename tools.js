@@ -374,7 +374,7 @@ TOOLS['rotate-pdf'] = Object.assign({}, PDF, {
 
 TOOLS['jpg-to-pdf'] = Object.assign({}, IMG, {
   multiple: true, sortable: true, title: 'Drop images here', label: 'Create PDF', zipName: 'pdf',
-  opts: sel('o_size', 'Page size', [['a4', 'A4 (fit image, with margin)'], ['fit', 'Same size as each image']]),
+  opts: sel('o_size', 'Page size', [['a4', 'A4 (fit image, with margin)'], ['letter', 'US Letter (fit image, with margin)'], ['fit', 'Same size as each image']]),
   async run(files, o) {
     await need('pdflib');
     files = await Promise.all(files.map(heicToWeb));
@@ -393,13 +393,19 @@ TOOLS['jpg-to-pdf'] = Object.assign({}, IMG, {
       const w = emb.width, h = emb.height;
       if (o.v('o_size') === 'fit') { doc.addPage([w, h]).drawImage(emb, { x: 0, y: 0, width: w, height: h }); }
       else {
-        const land = w > h, PW = land ? 841.89 : 595.28, PH = land ? 595.28 : 841.89, M = 28;
+        const land = w > h, [short, long] = o.v('o_size') === 'letter' ? [612, 792] : [595.28, 841.89], PW = land ? long : short, PH = land ? short : long, M = 28;
         const s = Math.min((PW - 2 * M) / w, (PH - 2 * M) / h), dw = w * s, dh = h * s;
         doc.addPage([PW, PH]).drawImage(emb, { x: (PW - dw) / 2, y: (PH - dh) / 2, width: dw, height: dh });
       }
     }
     return [{ name: 'images.pdf', blob: blobOf(await doc.save(), 'application/pdf'), info: files.length + ' pages' }];
   }
+});
+
+/* Same engine as JPG to PDF, with a page of its own for people who search for HEIC. */
+TOOLS['heic-to-pdf'] = Object.assign({}, TOOLS['jpg-to-pdf'], {
+  accept: '.heic,.heif,.hif,image/heic,image/heif,image/*', exts: ['.heic', '.heif', '.hif'],
+  title: 'Drop HEIC photos here', sub: 'Add your iPhone photos. Use the arrows to set the page order.'
 });
 
 TOOLS['watermark-pdf'] = Object.assign({}, PDF, {
