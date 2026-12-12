@@ -587,3 +587,4 @@ a.aside-cta em{font-style:normal;font-weight:700;margin-top:6px}
 .author-box p{margin:0;font-size:.95rem}
 
 .post-toc .toc-h{margin:0 0 8px;font-size:1.05rem;border:0;padding:0}
+.post pre{overflow-x:auto;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:.85rem}

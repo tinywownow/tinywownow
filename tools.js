@@ -943,7 +943,7 @@ async function fetchFirst(key, type, o, label) {
     const ff = new FFmpegWASM.FFmpeg();
     await ff.load({
       coreURL: await fetchFirst('core', 'text/javascript', o),
-      wasmURL: await fetchFirst('wasm', 'application/wasm', o, 'Downloading the video engine (one-time, about 30 MB)â€¦'),
+      wasmURL: await fetchFirst('wasm', 'application/wasm', o, 'Downloading the video engine (one-time, about 30 MB)…'),
       classWorkerURL: await fetchFirst('worker', 'text/javascript', o)
     });
     ffInst = ff; return ff;

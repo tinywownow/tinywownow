@@ -4,6 +4,86 @@
 'use strict';
 module.exports = [
   {
+    slug: 'extract-audio-from-video',
+    title: 'How to Extract Audio from Video on Windows',
+    seoTitle: 'How to Extract Audio from Video on Windows',
+    h1: 'How to Extract Audio from a Video on Windows',
+    meta: 'Save the sound of a video as MP3, M4A or WAV on Windows. See real file sizes, a lossless method, and steps for VLC, Clipchamp, Mac and iPhone.',
+    og: '/blog-img/extract-audio-from-video-og.png',
+    ogAlt: 'Get the sound out of a video on Windows as MP3, M4A or WAV. Free tool from TinyWow Now.',
+    related: ['compress-video-for-email'],
+    author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
+    published: '2026-12-13',
+    updated: '2026-12-13',
+    readMin: 5,
+    answer: 'To extract audio from a video on Windows, open our free Extract Audio from Video tool, add the file and pick MP3, M4A or WAV. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.',
+    body:
+      '<h2 id="glance">Which format should you pick?</h2>' +
+      '<p>We took one 3 minute test video (720p, 45.31 MB, spoken audio) and saved its sound four ways.</p>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Output</th><th>Size in our test</th><th>Sound re-encoded?</th><th>Pick it for</th></tr></thead><tbody>' +
+      '<tr><td>MP3</td><td>2.21 MB</td><td>Yes</td><td>Sharing, car stereos and old players</td></tr>' +
+      '<tr><td>M4A (AAC)</td><td>3.20 MB</td><td>Yes</td><td>Phones and Apple apps</td></tr>' +
+      '<tr><td>WAV</td><td>30.28 MB</td><td>Converted to uncompressed sound</td><td>Editing software and transcription apps that ask for WAV</td></tr>' +
+      '<tr><td>Direct copy with FFmpeg</td><td>2.24 MB</td><td>No</td><td>Keeping the original sound exactly</td></tr>' +
+      '</tbody></table></div>' +
+      '<p>If you are not sure, choose MP3. Music and stereo recordings can give larger files than our spoken test.</p>' +
+      '<h2 id="browser">How to extract audio in your browser</h2>' +
+      '<ol>' +
+      '<li>Open <a href="/extract-audio-from-video">Extract Audio from Video</a>.</li>' +
+      '<li>Add your video. MP4, MOV, MKV, WebM and AVI files all work.</li>' +
+      '<li>Choose <em>MP3</em>, <em>M4A (AAC)</em> or <em>WAV</em> under Format.</li>' +
+      '<li>Click <em>Extract audio</em>.</li>' +
+      '<li>Click <em>Download</em>. The audio file keeps the name of your video.</li>' +
+      '</ol>' +
+      '<figure><img src="/blog-img/extract-audio-mp3-result.webp" width="881" height="474" loading="lazy" alt="A 45.31 MB video added to the tool, MP3 chosen as the format, and a finished 2.21 MB MP3 file with a Download button"><figcaption>Our real test run: a 45.31 MB video in, a 2.21 MB MP3 out.</figcaption></figure>' +
+      '<p>The first run downloads a video engine of about 30 MB, so it needs an internet connection and a little patience. The tool accepts files up to about 700 MB.</p>' +
+      '<h2 id="test">What we measured</h2>' +
+      '<p>We ran the test on 13 December 2026 in Chrome on a Windows 10 PC. The MP3 took about 16 seconds with the engine download, the M4A about 18 and the WAV about 1. Your times will depend on your computer and the length of the video.</p>' +
+      '<p>One result surprised us. The sound inside our video was 2.24 MB, but the M4A from the tool was 3.20 MB. The tool re-encodes M4A at a higher bitrate, which makes the file bigger without making it sound better. MP3 is also re-encoded, so it can lose a little detail.</p>' +
+      '<h2 id="lossless">How to keep the original sound without re-encoding</h2>' +
+      '<p>FFmpeg is a free command line program that can copy the sound out of a video untouched. Install it, open a terminal in the folder with your video and run this line:</p>' +
+      '<pre><code>ffmpeg -i video.mp4 -vn -c:a copy audio.m4a</code></pre>' +
+      '<p>The <code>-vn</code> part drops the picture, and <code>-c:a copy</code> copies the sound as it is. We compared checksums of the audio before and after on our test file, and they matched exactly.</p>' +
+      '<p>The <code>.m4a</code> ending suits AAC sound, which most MP4 videos use. An MKV or WebM file may hold another kind of sound, so FFmpeg can refuse that ending.</p>' +
+      '<h2 id="vlc">How to convert video to MP3 with VLC</h2>' +
+      '<p>VLC is a free media player that can also save the sound of a video. We did not test it for this guide; the steps below follow a university help page listed under Sources.</p>' +
+      '<ol>' +
+      '<li>Open VLC and choose <em>Media</em>, then <em>Convert / Save</em>.</li>' +
+      '<li>Click <em>Add</em>, pick your video and click <em>Convert / Save</em>.</li>' +
+      '<li>Choose the profile <em>Audio - MP3</em>.</li>' +
+      '<li>Click <em>Browse</em>, type a file name that ends in .mp3 and click <em>Start</em>.</li>' +
+      '</ol>' +
+      '<h2 id="clipchamp">What about Clipchamp?</h2>' +
+      '<p>Clipchamp is the video editor from Microsoft. According to Microsoft, its audio-only export is for projects that contain only audio, and it saves an M4A file. So you would detach the audio, delete the video clip and then export. It suits you if you also want to trim or edit the sound. We did not test this route.</p>' +
+      '<h2 id="mac">How to do it on a Mac or an iPhone</h2>' +
+      '<p>On a Mac, open the video in QuickTime Player, choose <em>File</em>, then <em>Export As</em>, then <em>Audio Only</em>. Apple says this saves an MPEG-4 audio file.</p>' +
+      '<p>On an iPhone, create a shortcut in the Shortcuts app with the <em>Encode Media</em> action set to <em>Audio Only</em>, followed by <em>Save File</em>. We have not tested the Mac or iPhone steps ourselves.</p>' +
+      '<h2 id="size">How big will the audio file be?</h2>' +
+      '<p>WAV size is easy to work out, because WAV does not shrink the sound. CD quality stereo uses 44,100 samples a second, 2 channels and 2 bytes per sample. That is 176,400 bytes a second, or about 10 MB a minute. An hour of WAV is therefore about 600 MB.</p>' +
+      '<p>MP3 and M4A are far smaller. Our spoken test came to less than 1.1 MB a minute in both. To email a recording, avoid WAV: our 30 MB WAV is over the 25 MB attachment limit in Gmail. Our guide on <a href="/blog/compress-video-for-email">sending a video by email</a> covers the case where you need the picture too.</p>' +
+      '<h2 id="problems">If something goes wrong</h2>' +
+      '<p>A message that the video has no audio track means the file is silent, which is common with screen recordings made without a microphone.</p><p>For a large file, cut it first with <a href="/trim-video">Trim Video</a>. To do the opposite job and keep a silent picture, use <a href="/remove-audio-from-video">Remove Audio from Video</a>.</p>' +
+      '<h2 id="privacy">Is your video uploaded?</h2>' +
+      '<p>No. During our test the page only downloaded files, such as the video engine, and sent no upload request. The work happens inside your browser. Only extract sound from videos that you have the right to use.</p>',
+    faq: [
+      ['How do I extract audio from a video for free?', 'Use a browser tool such as Extract Audio from Video, or a free program such as VLC or FFmpeg. None of them asks for payment.'],
+      ['Can I extract audio from video without losing quality?', 'Yes. Copy the sound with FFmpeg using the -c:a copy option. Saving as MP3 or M4A in our tool re-encodes it.'],
+      ['Which is better, MP3 or M4A?', 'MP3 plays on the widest range of devices. M4A suits phones and Apple apps. For speech, you are unlikely to notice a difference.'],
+      ['Why is my WAV file so large?', 'WAV stores sound without compression, so CD quality stereo takes about 10 MB a minute.'],
+      ['Can I extract audio from an MKV or MOV file?', 'Yes. The tool accepts MKV and MOV files as well as MP4, WebM and AVI.'],
+      ['Can I paste a YouTube link?', 'No. The tool works with video files saved on your device, not with links.']
+    ],
+    sources: [
+      { n: 'FFmpeg documentation', u: 'https://ffmpeg.org/ffmpeg.html' },
+      { n: 'University of Michigan: Convert video to audio using VLC', u: 'https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/11526/Convert-Video-to-Audio-Using-VLC' },
+      { n: 'Microsoft Support: Exporting and saving a video in Clipchamp', u: 'https://support.microsoft.com/en-us/clipchamp/exporting-and-saving-a-video-in-clipchamp' },
+      { n: 'Apple Support: Export movies with QuickTime Player on Mac', u: 'https://support.apple.com/guide/quicktime-player/export-movies-qtp20e395859/mac' },
+      { n: 'Apple Support: Encode Media action in Shortcuts', u: 'https://support.apple.com/guide/shortcuts/encode-media-apd0ae97a171/ios' },
+      { n: 'Google: Send attachments with your Gmail message', u: 'https://support.google.com/mail/answer/6584' }
+    ],
+    tools: ['extract-audio', 'trim-video', 'mute-video', 'compress-video']
+  },
+  {
     slug: 'convert-heic-to-pdf',
     title: 'How to Convert HEIC to PDF on Windows',
     seoTitle: 'Convert HEIC to PDF on Windows, Free',
@@ -228,7 +308,7 @@ module.exports = [
     h1: 'How to compress a video for email',
     meta: 'Get a video under your email limit: check the limit, work out the size you need, then compress it in your browser. Steps, a size formula and a privacy check.',
     published: '2026-11-23',
-    updated: '2026-11-23',
+    updated: '2026-12-13',
     readMin: 5,
     answer: 'To compress a video for email, check your limit first. Gmail allows up to 25 MB of attachments for personal accounts. Then lower the resolution and raise the compression until the file fits with room to spare. Compress Video on TinyWow Now does this in your browser, so your video never uploads.',
     body:
@@ -261,7 +341,7 @@ module.exports = [
       '</ul>' +
       '<p>A ZIP file does not help. Video already uses compression, so a ZIP barely shrinks it and only bundles files.</p>' +
       '<h2 id="too-big">When compression is not enough</h2>' +
-      '<p>Share a link instead. Gmail turns large attachments into Google Drive links, and you can upload the file to any cloud storage and send its link. The tool refuses files over about 700 MB, so trim a long recording first or share it as a link.</p>' +
+      '<p>If you only need the sound, <a href="/blog/extract-audio-from-video">extract the audio from the video</a> and send that instead.</p><p>Share a link instead. Gmail turns large attachments into Google Drive links, and you can upload the file to any cloud storage and send its link. The tool refuses files over about 700 MB, so trim a long recording first or share it as a link.</p>' +
       '<p>Sending the video on WhatsApp instead? Its limits differ by platform and change over time, so read the current WhatsApp help page for your device before you compress.</p>' +
       '<h2 id="privacy">Does the video upload?</h2>' +
       '<p>No. Compress Video runs on your device, in your browser. The first run downloads a video engine of about 30 MB, and your browser keeps it for next time. You can check this yourself with the Network tab, as our guide to <a href="/blog/merge-pdf-without-uploading">merging PDF files without uploading them</a> explains.</p>' +
