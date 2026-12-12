@@ -36,11 +36,12 @@ module.exports = [
       '<li>Add your video. MP4, MOV, MKV, WebM and AVI files all work.</li>' +
       '<li>Choose <em>MP3</em>, <em>M4A (AAC)</em>, <em>WAV</em> or <em>Original sound</em> under Format.</li>' +
       '<li>For MP3 or M4A you can also pick a bitrate from 96 to 320 kbps. <em>Standard</em> suits most people.</li>' +
+      '<li>To keep only one part, type a <em>Start</em> and <em>End</em> time, such as 1:00 and 1:30. Leave both blank for the whole track.</li>' +
       '<li>Click <em>Extract audio</em>.</li>' +
       '<li>Click <em>Download</em>. The audio file keeps the name of your video.</li>' +
       '</ol>' +
-      '<figure><img src="/blog-img/extract-audio-mp3-result.webp" width="881" height="526" loading="lazy" alt="A 45.31 MB video added to the tool, MP3 chosen as the format, and a finished 2.21 MB MP3 file with a Download button"><figcaption>Our real test run: a 45.31 MB video in, a 2.21 MB MP3 out.</figcaption></figure>' +
-      '<p>The first run downloads a video engine of about 30 MB, so it needs an internet connection and a little patience. The tool accepts files up to about 700 MB.</p>' +
+      '<figure><img src="/blog-img/extract-audio-mp3-result.webp" width="881" height="626" loading="lazy" alt="A 45.31 MB video added to the tool, MP3 chosen as the format, and a finished 2.21 MB MP3 file with a Download button"><figcaption>Our real test run: a 45.31 MB video in, a 2.21 MB MP3 out.</figcaption></figure>' +
+      '<p>The first run downloads a video engine of about 30 MB, so it needs an internet connection and a little patience. The tool accepts files up to about 2 GB. We tried a 1.78 GB, 6 minute video on our PC, and it worked. A phone or an older computer may struggle with a file that size.</p>' +
       '<h2 id="test">What we measured</h2>' +
       '<p>We ran the test on 13 December 2026 in Chrome on a Windows 10 PC. The MP3 took about 16 seconds with the engine download, the M4A about 18 and the WAV about 1. Your times will depend on your computer and the length of the video.</p>' +
       '<p>One result surprised us. The sound inside our video was 2.24 MB, but the M4A from the tool was 3.20 MB. The standard setting re-encodes at a higher bitrate, which makes the file bigger without making it sound better. To avoid that, choose <em>Original sound</em>: it gave us a 2.24 MB M4A with exactly the same audio.</p>' +
@@ -53,7 +54,7 @@ module.exports = [
       '</tbody></table></div>' +
       '<p>With the video engine already downloaded, each run took about 5 to 9 seconds. The music video held 4.01 MB of sound, so its M4A barely grew.</p>' +
       '<p>We also tried the bitrate choice on the music video. MP3 came to 2.06 MB at 96 kbps and 6.87 MB at 320 kbps. M4A came to 2.05 MB at 96 kbps, but only 4.91 MB at 320, because the AAC encoder stayed well under that target.</p>' +
-      '<figure><img src="/blog-img/extract-audio-mkv-result.webp" width="881" height="526" loading="lazy" alt="A 45.05 MB MKV video added to the tool and a finished 2.27 MB MP3 file with a Download button"><figcaption>The MKV test: a 45.05 MB file in, a 2.27 MB MP3 out.</figcaption></figure>' +
+      '<figure><img src="/blog-img/extract-audio-mkv-result.webp" width="881" height="626" loading="lazy" alt="A 45.05 MB MKV video added to the tool and a finished 2.27 MB MP3 file with a Download button"><figcaption>The MKV test: a 45.05 MB file in, a 2.27 MB MP3 out.</figcaption></figure>' +
       '<h2 id="lossless">How to keep the original sound without re-encoding</h2>' +
       '<p>In our tool, choose <em>Original sound</em> under Format. It copies the track and picks the file type to match: .m4a for AAC, .opus for Opus and .mp3 for MP3.</p>' +
       '<p>FFmpeg is a free command line program that can copy the sound out of a video untouched. Install it, open a terminal in the folder with your video and run this line:</p>' +
@@ -77,7 +78,7 @@ module.exports = [
       '<p>WAV size is easy to work out, because WAV does not shrink the sound. CD quality stereo uses 44,100 samples a second, 2 channels and 2 bytes per sample. That is 176,400 bytes a second, or about 10 MB a minute. An hour of WAV is therefore about 600 MB.</p>' +
       '<p>MP3 and M4A are far smaller. Our spoken test came to less than 1.1 MB a minute in both. To email a recording, avoid WAV: our 30 MB WAV is over the 25 MB attachment limit in Gmail. Our guide on <a href="/blog/compress-video-for-email">sending a video by email</a> covers the case where you need the picture too.</p>' +
       '<h2 id="problems">If something goes wrong</h2>' +
-      '<p>A message that the video has no audio track means the file is silent, which is common with screen recordings made without a microphone.</p><p>For a large file, cut it first with <a href="/trim-video">Trim Video</a>. To do the opposite job and keep a silent picture, use <a href="/remove-audio-from-video">Remove Audio from Video</a>.</p>' +
+      '<p>A message that the video has no audio track means the file is silent, which is common with screen recordings made without a microphone.</p><p>A file over 2 GB is too large for the tool. Cut it on your computer first, or use FFmpeg. To do the opposite job and keep a silent picture, use <a href="/remove-audio-from-video">Remove Audio from Video</a>.</p>' +
       '<h2 id="privacy">Is your video uploaded?</h2>' +
       '<p>No. During our test the page only downloaded files, such as the video engine, and sent no upload request. The work happens inside your browser. Only extract sound from videos that you have the right to use.</p>',
     faq: [
@@ -87,9 +88,9 @@ module.exports = [
       ['Why is my WAV file so large?', 'WAV stores sound without compression, so CD quality stereo takes about 10 MB a minute.'],
       ['Can I extract audio from an MKV or MOV file?', 'Yes. The tool accepts MKV and MOV files as well as MP4, WebM and AVI.'],
       ['Can I paste a YouTube link?', 'No. The tool works with video files saved on your device, not with links.'],
-      ['What is the largest video I can use?', 'The tool accepts files up to about 700 MB.'],
+      ['What is the largest video I can use?', 'The tool accepts files up to about 2 GB. A phone may struggle with large files.'],
       ['How long does it take?', 'In our test, a 3 minute, 45 MB video took about 16 seconds for MP3, including the first engine download.'],
-      ['Can I extract only part of the audio?', 'Cut the video first with Trim Video, then extract the audio from the shorter clip.']
+      ['Can I extract only part of the audio?', 'Yes. Type a start and end time in the tool before you click Extract audio.']
     ],
     sources: [
       { n: 'FFmpeg documentation', u: 'https://ffmpeg.org/ffmpeg.html' },
@@ -99,7 +100,7 @@ module.exports = [
       { n: 'Apple Support: Encode Media action in Shortcuts', u: 'https://support.apple.com/guide/shortcuts/encode-media-apd0ae97a171/ios' },
       { n: 'Google: Send attachments with your Gmail message', u: 'https://support.google.com/mail/answer/6584' }
     ],
-    tools: ['extract-audio', 'trim-video', 'mute-video', 'compress-video']
+    tools: ['extract-audio', 'mute-video', 'compress-video', 'trim-video']
   },
   {
     slug: 'convert-heic-to-pdf',

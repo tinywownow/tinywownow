@@ -1,6 +1,6 @@
 # TinyWow Now - full tool guide
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ## Merge PDF
 URL: https://www.tinywownow.com/merge-pdf
@@ -993,7 +993,7 @@ How to use:
 
 Limits:
 - Standard bitrate means VBR level 2 for MP3 and a 192 kbps setting for M4A.
-- The tool refuses files over about 700 MB.
+- The tool refuses files over about 2 GB, and a phone may struggle with a large one.
 - The tool finds no sound in videos without an audio track.
 
 Q: Which audio format should I choose?
@@ -1593,13 +1593,13 @@ Q: Can I paste a YouTube link?
 A: No. The tool works with video files saved on your device, not with links.
 
 Q: What is the largest video I can use?
-A: The tool accepts files up to about 700 MB.
+A: The tool accepts files up to about 2 GB. A phone may struggle with large files.
 
 Q: How long does it take?
 A: In our test, a 3 minute, 45 MB video took about 16 seconds for MP3, including the first engine download.
 
 Q: Can I extract only part of the audio?
-A: Cut the video first with Trim Video, then extract the audio from the shorter clip.
+A: Yes. Type a start and end time in the tool before you click Extract audio.
 
 ## How to Convert HEIC to PDF on Windows
 URL: https://www.tinywownow.com/blog/convert-heic-to-pdf

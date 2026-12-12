@@ -966,17 +966,24 @@ async function probe(ff, name) {
   return { audio: au ? au[1] : '', hasAudio: /Stream #\d+:\d+.*Audio:/.test(t), hasVideo: /Stream #\d+:\d+.*Video:/.test(t), duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0 };
 }
 /* Runs ffmpeg: writes inputs, builds args from (names, infos), returns the output blob.
-   outName may be a function when the file name is only known after build has run. */
-async function ffRun(o, files, build, outName, mime) {
+   outName may be a function when the file name is only known after build has run.
+   opt.mount reads inputs straight from disk instead of copying them into memory, so opt.max can be larger. */
+async function ffRun(o, files, build, outName, mime, opt = {}) {
   const total = files.reduce((a, f) => a + f.size, 0);
-  if (total > 700 * 1048576) throw new Error('These files are too large for in-browser processing (' + fmtSize(total) + '). Please use files under about 700 MB.');
+  const max = opt.max || 700 * 1048576;
+  if (total > max) throw new Error('These files are too large for in-browser processing (' + fmtSize(total) + '). Please use files under about ' + (max >= 1073741824 ? max / 1073741824 + ' GB' : max / 1048576 + ' MB') + '.');
   const ff = await getFF(o);
   const names = [], used = [];
   const logs = [], onLog = ({ message }) => logs.push(message);
   const onProg = ({ progress }) => { if (progress >= 0 && progress <= 1) o.prog(0.12 + progress * 0.84, 'Processing ' + Math.round(progress * 100) + '%'); };
   let out = typeof outName === 'string' ? outName : '';
+  let mounted = false;
   try {
-    for (let i = 0; i < files.length; i++) {
+    if (opt.mount) {
+      await ff.createDir('/disk'); mounted = true;
+      await ff.mount('WORKERFS', { blobs: files.map((f, i) => ({ name: 'in' + i + extOf(f.name), data: f })) }, '/disk');
+      files.forEach((f, i) => names.push('/disk/in' + i + extOf(f.name)));
+    } else for (let i = 0; i < files.length; i++) {
       const n = 'in' + i + extOf(files[i].name);
       o.prog(0.06, 'Reading ' + files[i].name + '…');
       await ff.writeFile(n, new Uint8Array(await files[i].arrayBuffer())); names.push(n); used.push(n);
@@ -1001,6 +1008,7 @@ async function ffRun(o, files, build, outName, mime) {
   } finally {
     try { ff.off('log', onLog); ff.off('progress', onProg); } catch (x) { /* ignore */ }
     if (ffInst) for (const n of used.concat(out ? [out] : [])) { try { await ff.deleteFile(n); } catch (x) { /* ignore */ } }
+    if (ffInst && mounted) { try { await ff.unmount('/disk'); } catch (x) { /* ignore */ } try { await ff.deleteDir('/disk'); } catch (x) { /* ignore */ } }
   }
 }
 const VNOTE = '<p class="up-sub">Runs on your device, so large videos can take a while. Keep this tab open until it finishes.</p>';
@@ -1118,19 +1126,26 @@ TOOLS['extract-audio'] = Object.assign({}, VID, {
     fmt.onchange = sync; sync();
   },
   opts: sel('o_fmt', 'Format', [['mp3', 'MP3'], ['m4a', 'M4A (AAC)'], ['wav', 'WAV (uncompressed)'], ['copy', 'Original sound']]) +
-    sel('o_q', 'Bitrate (MP3, M4A)', [['0', 'Standard'], ['320', '320 kbps'], ['192', '192 kbps'], ['128', '128 kbps'], ['96', '96 kbps (smallest)']]),
+    sel('o_q', 'Bitrate (MP3, M4A)', [['0', 'Standard'], ['320', '320 kbps'], ['192', '192 kbps'], ['128', '128 kbps'], ['96', '96 kbps (smallest)']]) +
+    txt('o_start', 'Start', 'e.g. 0:05 (blank = beginning)') + txt('o_end', 'End', 'e.g. 1:30 (blank = to the end)'),
   async run(files, o) {
     const f = o.v('o_fmt'), kb = parseInt(o.v('o_q'), 10) || 0;
+    const s = parseTime(o.v('o_start')) || 0, e = parseTime(o.v('o_end'));
+    if (e !== null && e <= s) throw new Error('The end time must be after the start time.');
     let ext = f;
     const { blob } = await ffRun(o, files, (n, i) => {
       if (!i[0].hasAudio) throw new Error('This video has no audio track.');
+      if (s && i[0].duration && s >= i[0].duration) throw new Error('The start time is after the end of the video.');
+      const from = s ? ['-ss', String(s)] : [], len = e !== null ? ['-t', String(e - s)] : [];
       let codec;
       if (f === 'copy') { ext = COPY_EXT[i[0].audio] || 'mka'; codec = ['-map', '0:a:0', '-c:a', 'copy']; }
       else if (f === 'mp3') codec = ['-c:a', 'libmp3lame', ...(kb ? ['-b:a', kb + 'k'] : ['-q:a', '2'])];
       else if (f === 'm4a') codec = ['-c:a', 'aac', '-b:a', (kb || 192) + 'k'];
       else codec = ['-c:a', 'pcm_s16le'];
-      return ['-i', n[0], '-vn', ...codec, 'out.' + ext];
-    }, () => 'out.' + ext, '');
+      // A copied track must be cut after -i: seeking the input first leaves broken timestamps in .opus files.
+      const late = f === 'copy';
+      return [...(late ? [] : from), '-i', n[0], ...(late ? from : []), ...len, '-vn', ...codec, 'out.' + ext];
+    }, () => 'out.' + ext, '', { mount: true, max: 2 * 1073741824 });
     return [{ name: baseName(files[0].name) + '.' + ext, blob: new Blob([blob], { type: AUDIO_MIME[ext] }) }];
   }
 });

@@ -14,8 +14,9 @@ const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf
 const SITE = (process.env.SITE_URL || CFG.url).replace(/\/+$/, '');
 const NAME = CFG.name;
 const NOW = new Date();
-const TODAY = NOW.toISOString().slice(0, 10);
-const TODAY_LONG = NOW.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Local date, not UTC: a build just after midnight must not print yesterday.
+const TODAY = [NOW.getFullYear(), NOW.getMonth() + 1, NOW.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+const TODAY_LONG = NOW.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /* ---------- helpers ---------- */
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

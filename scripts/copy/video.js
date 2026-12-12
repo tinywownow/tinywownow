@@ -98,18 +98,18 @@ module.exports = {
     use: ['You want the audio of a lecture or interview.', 'You need a sound clip from a video that you own.', 'You want to listen on a device that plays audio only.'],
     tips: [
       'Choose MP3 for sharing, WAV for editing, and Original sound to avoid any quality loss.',
-      'To keep only part of the sound, cut the video first with <a href="/trim-video">Trim Video</a>.',
+      'To keep only part of the sound, fill in the Start and End boxes, for example 1:00 and 1:30.',
       'WAV files stay uncompressed (16-bit) and large, so a long video makes a big file.',
       'When a message says the video has no audio, the original file has no sound track.'
     ],
-    limits: ['Standard bitrate means VBR level 2 for MP3 and a 192 kbps setting for M4A.', 'The tool refuses files over about 700 MB.', 'The tool finds no sound in videos without an audio track.'],
+    limits: ['Standard bitrate means VBR level 2 for MP3 and a 192 kbps setting for M4A.', 'The tool refuses files over about 2 GB, and a phone may struggle with a large one.', 'The tool finds no sound in videos without an audio track.'],
     faq: [
       ['Which audio format should I choose?', 'MP3 is the most compatible. M4A suits phones and Apple apps. WAV files are large. Original sound keeps the track as it is.'],
       ['What if the video has no audio?', 'The tool tells you that the video has no audio track.'],
       ['Does the tool reduce the audio quality?', 'Original sound copies the track with no loss. MP3 and M4A re-encode it, which loses a little detail. A higher bitrate cannot add detail that the video lacks.'],
       ['Which video formats work?', 'MP4, MOV, MKV, WebM and AVI files work.']
     ],
-    next: [['trim-video', 'Cut the video to the part you want first.'], ['convert-video', 'Convert the whole video to another format.'], ['mute-video', 'Remove the sound instead.']],
+    next: [['trim-video', 'Cut the video itself, not only the sound.'], ['convert-video', 'Convert the whole video to another format.'], ['mute-video', 'Remove the sound instead.']],
     io: ['MP4, MOV, MKV, WebM, AVI', 'MP3, M4A, WAV or the original audio format']
   },
   'mute-video': {
