@@ -93,24 +93,24 @@ module.exports = {
   'extract-audio': {
     title: 'Extract Audio from Video, MP3 M4A WAV',
     meta: 'Pull the audio track out of any video as MP3, M4A or WAV in your browser. Free and private, with no upload and no sign-up.',
-    answer: 'Extract Audio from Video saves the sound of a video as an MP3, M4A (AAC) or WAV file. MP3 uses high-quality variable bitrate, M4A uses 192 kbps AAC, and WAV stays uncompressed. It runs in your browser, so the video stays on your device.',
-    steps: ['Add a video that has sound.', 'Choose MP3, M4A or WAV.', 'Click Extract audio, then download the file.'],
+    answer: 'Extract Audio from Video saves the sound of a video as MP3, M4A (AAC) or WAV. You can pick a bitrate from 96 to 320 kbps, or keep the original sound without re-encoding. It runs in your browser, so the video stays on your device.',
+    steps: ['Add a video that has sound.', 'Choose a format, and a bitrate for MP3 or M4A.', 'Click Extract audio, then download the file.'],
     use: ['You want the audio of a lecture or interview.', 'You need a sound clip from a video that you own.', 'You want to listen on a device that plays audio only.'],
     tips: [
-      'Choose MP3 for sharing, M4A for good quality in a smaller file, and WAV for editing.',
+      'Choose MP3 for sharing, WAV for editing, and Original sound to avoid any quality loss.',
       'To keep only part of the sound, cut the video first with <a href="/trim-video">Trim Video</a>.',
       'WAV files stay uncompressed (16-bit) and large, so a long video makes a big file.',
       'When a message says the video has no audio, the original file has no sound track.'
     ],
-    limits: ['The tool saves MP3 at high quality (VBR level 2) and M4A at 192 kbps.', 'The tool refuses files over about 700 MB.', 'The tool finds no sound in videos without an audio track.'],
+    limits: ['Standard bitrate means VBR level 2 for MP3 and a 192 kbps setting for M4A.', 'The tool refuses files over about 700 MB.', 'The tool finds no sound in videos without an audio track.'],
     faq: [
-      ['Which audio format should I choose?', 'MP3 is the most compatible. M4A gives good quality in smaller files. WAV keeps the audio uncompressed and large.'],
+      ['Which audio format should I choose?', 'MP3 is the most compatible. M4A suits phones and Apple apps. WAV files are large. Original sound keeps the track as it is.'],
       ['What if the video has no audio?', 'The tool tells you that the video has no audio track.'],
-      ['Does the tool reduce the audio quality?', 'MP3 and M4A compress with a small loss at high quality. WAV stores the sound as uncompressed 16-bit audio, so choose WAV when you plan to edit.'],
+      ['Does the tool reduce the audio quality?', 'Original sound copies the track with no loss. MP3 and M4A re-encode it, which loses a little detail. A higher bitrate cannot add detail that the video lacks.'],
       ['Which video formats work?', 'MP4, MOV, MKV, WebM and AVI files work.']
     ],
     next: [['trim-video', 'Cut the video to the part you want first.'], ['convert-video', 'Convert the whole video to another format.'], ['mute-video', 'Remove the sound instead.']],
-    io: ['MP4, MOV, MKV, WebM, AVI', 'MP3, M4A, WAV']
+    io: ['MP4, MOV, MKV, WebM, AVI', 'MP3, M4A, WAV or the original audio format']
   },
   'mute-video': {
     title: 'Remove Audio from Video Online, Free',

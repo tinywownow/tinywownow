@@ -984,26 +984,26 @@ A: Yes. Use the arrows next to each clip before you merge.
 
 ## Extract Audio from Video
 URL: https://www.tinywownow.com/extract-audio-from-video
-Extract Audio from Video saves the sound of a video as an MP3, M4A (AAC) or WAV file. MP3 uses high-quality variable bitrate, M4A uses 192 kbps AAC, and WAV stays uncompressed. It runs in your browser, so the video stays on your device.
+Extract Audio from Video saves the sound of a video as MP3, M4A (AAC) or WAV. You can pick a bitrate from 96 to 320 kbps, or keep the original sound without re-encoding. It runs in your browser, so the video stays on your device.
 
 How to use:
 1. Add a video that has sound.
-2. Choose MP3, M4A or WAV.
+2. Choose a format, and a bitrate for MP3 or M4A.
 3. Click Extract audio, then download the file.
 
 Limits:
-- The tool saves MP3 at high quality (VBR level 2) and M4A at 192 kbps.
+- Standard bitrate means VBR level 2 for MP3 and a 192 kbps setting for M4A.
 - The tool refuses files over about 700 MB.
 - The tool finds no sound in videos without an audio track.
 
 Q: Which audio format should I choose?
-A: MP3 is the most compatible. M4A gives good quality in smaller files. WAV keeps the audio uncompressed and large.
+A: MP3 is the most compatible. M4A suits phones and Apple apps. WAV files are large. Original sound keeps the track as it is.
 
 Q: What if the video has no audio?
 A: The tool tells you that the video has no audio track.
 
 Q: Does the tool reduce the audio quality?
-A: MP3 and M4A compress with a small loss at high quality. WAV stores the sound as uncompressed 16-bit audio, so choose WAV when you plan to edit.
+A: Original sound copies the track with no loss. MP3 and M4A re-encode it, which loses a little detail. A higher bitrate cannot add detail that the video lacks.
 
 Q: Which video formats work?
 A: MP4, MOV, MKV, WebM and AVI files work.
@@ -1572,13 +1572,13 @@ A: Yes. Paste the list, one item per line, and choose Reverse Lines.
 
 ## How to Extract Audio from Video on Windows
 URL: https://www.tinywownow.com/blog/extract-audio-from-video
-To extract audio from a video on Windows, open our free Extract Audio from Video tool, add the file and pick MP3, M4A or WAV. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.
+To extract audio from a video on Windows, open our free Extract Audio from Video tool and add the file. Pick MP3, M4A, WAV or Original sound. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.
 
 Q: How do I extract audio from a video for free?
 A: Use a browser tool such as Extract Audio from Video, or a free program such as VLC or FFmpeg. None of them asks for payment.
 
 Q: Can I extract audio from video without losing quality?
-A: Yes. Copy the sound with FFmpeg using the -c:a copy option. Saving as MP3 or M4A in our tool re-encodes it.
+A: Yes. Choose Original sound in our tool, or use FFmpeg with the -c:a copy option. Saving as MP3 or M4A re-encodes it.
 
 Q: Which is better, MP3 or M4A?
 A: MP3 plays on the widest range of devices. M4A suits phones and Apple apps. For speech, you are unlikely to notice a difference.

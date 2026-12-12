@@ -962,9 +962,11 @@ async function probe(ff, name) {
   try { await ff.exec(['-hide_banner', '-i', name]); } catch (e) { /* ffmpeg exits non-zero without an output file */ }
   ff.off('log', h);
   const t = logs.join('\n'), d = t.match(/Duration:\s*(\d+):(\d+):(\d+\.?\d*)/);
-  return { hasAudio: /Stream #\d+:\d+.*Audio:/.test(t), hasVideo: /Stream #\d+:\d+.*Video:/.test(t), duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0 };
+  const au = t.match(/Stream #\d+:\d+.*?Audio: (\w+)/);
+  return { audio: au ? au[1] : '', hasAudio: /Stream #\d+:\d+.*Audio:/.test(t), hasVideo: /Stream #\d+:\d+.*Video:/.test(t), duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0 };
 }
-/* Runs ffmpeg: writes inputs, builds args from (names, infos), returns the output blob. */
+/* Runs ffmpeg: writes inputs, builds args from (names, infos), returns the output blob.
+   outName may be a function when the file name is only known after build has run. */
 async function ffRun(o, files, build, outName, mime) {
   const total = files.reduce((a, f) => a + f.size, 0);
   if (total > 700 * 1048576) throw new Error('These files are too large for in-browser processing (' + fmtSize(total) + '). Please use files under about 700 MB.');
@@ -972,6 +974,7 @@ async function ffRun(o, files, build, outName, mime) {
   const names = [], used = [];
   const logs = [], onLog = ({ message }) => logs.push(message);
   const onProg = ({ progress }) => { if (progress >= 0 && progress <= 1) o.prog(0.12 + progress * 0.84, 'Processing ' + Math.round(progress * 100) + '%'); };
+  let out = typeof outName === 'string' ? outName : '';
   try {
     for (let i = 0; i < files.length; i++) {
       const n = 'in' + i + extOf(files[i].name);
@@ -981,6 +984,7 @@ async function ffRun(o, files, build, outName, mime) {
     const infos = [];
     for (const n of names) infos.push(/\.(srt|vtt|ass)$/i.test(n) ? {} : await probe(ff, n));
     const args = await build(names, infos);
+    if (typeof outName === 'function') out = outName();
     ff.on('log', onLog); ff.on('progress', onProg);
     o.prog(0.12, 'Processing…');
     const code = await ff.exec(args);
@@ -988,7 +992,7 @@ async function ffRun(o, files, build, outName, mime) {
       const err = logs.filter(l => /error|invalid|no such|not found|unsupported|does not/i.test(l)).slice(-2).join(' ');
       const fe = new Error('This file could not be processed' + (err ? ' (' + err.slice(0, 160) + ')' : '') + '. It may use an unsupported format.'); fe._ff = true; throw fe;
     }
-    const data = await ff.readFile(outName);
+    const data = await ff.readFile(out);
     if (!data || !data.length) throw new Error('The result was empty. Try different settings.');
     return { blob: new Blob([data], { type: mime }), infos };
   } catch (e) {
@@ -996,7 +1000,7 @@ async function ffRun(o, files, build, outName, mime) {
     throw e;
   } finally {
     try { ff.off('log', onLog); ff.off('progress', onProg); } catch (x) { /* ignore */ }
-    if (ffInst) for (const n of used.concat([outName])) { try { await ff.deleteFile(n); } catch (x) { /* ignore */ } }
+    if (ffInst) for (const n of used.concat(out ? [out] : [])) { try { await ff.deleteFile(n); } catch (x) { /* ignore */ } }
   }
 }
 const VNOTE = '<p class="up-sub">Runs on your device, so large videos can take a while. Keep this tab open until it finishes.</p>';
@@ -1103,13 +1107,31 @@ TOOLS['merge-videos'] = Object.assign({}, VID, {
   }
 });
 
+/* File type that can hold each sound codec untouched. Anything else goes into Matroska audio, which takes nearly all. */
+const COPY_EXT = { aac: 'm4a', alac: 'm4a', mp3: 'mp3', opus: 'opus', vorbis: 'ogg', flac: 'flac', ac3: 'ac3', eac3: 'eac3', pcm_s16le: 'wav', pcm_s24le: 'wav' };
+const AUDIO_MIME = { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', opus: 'audio/ogg', ogg: 'audio/ogg', flac: 'audio/flac', ac3: 'audio/ac3', eac3: 'audio/eac3', mka: 'audio/x-matroska' };
 TOOLS['extract-audio'] = Object.assign({}, VID, {
   label: 'Extract audio',
-  opts: sel('o_fmt', 'Format', [['mp3', 'MP3'], ['m4a', 'M4A (AAC)'], ['wav', 'WAV (uncompressed)']]),
+  init(ui) {
+    const fmt = ui.querySelector('#o_fmt'), q = ui.querySelector('#o_q');
+    const sync = () => { q.disabled = fmt.value !== 'mp3' && fmt.value !== 'm4a'; };
+    fmt.onchange = sync; sync();
+  },
+  opts: sel('o_fmt', 'Format', [['mp3', 'MP3'], ['m4a', 'M4A (AAC)'], ['wav', 'WAV (uncompressed)'], ['copy', 'Original sound']]) +
+    sel('o_q', 'Bitrate (MP3, M4A)', [['0', 'Standard'], ['320', '320 kbps'], ['192', '192 kbps'], ['128', '128 kbps'], ['96', '96 kbps (smallest)']]),
   async run(files, o) {
-    const f = o.v('o_fmt'), out = 'out.' + f, codec = { mp3: ['-c:a', 'libmp3lame', '-q:a', '2'], m4a: ['-c:a', 'aac', '-b:a', '192k'], wav: ['-c:a', 'pcm_s16le'] }[f];
-    const { blob } = await ffRun(o, files, (n, i) => { if (!i[0].hasAudio) throw new Error('This video has no audio track.'); return ['-i', n[0], '-vn', ...codec, out]; }, out, { mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav' }[f]);
-    return [{ name: baseName(files[0].name) + '.' + f, blob }];
+    const f = o.v('o_fmt'), kb = parseInt(o.v('o_q'), 10) || 0;
+    let ext = f;
+    const { blob } = await ffRun(o, files, (n, i) => {
+      if (!i[0].hasAudio) throw new Error('This video has no audio track.');
+      let codec;
+      if (f === 'copy') { ext = COPY_EXT[i[0].audio] || 'mka'; codec = ['-map', '0:a:0', '-c:a', 'copy']; }
+      else if (f === 'mp3') codec = ['-c:a', 'libmp3lame', ...(kb ? ['-b:a', kb + 'k'] : ['-q:a', '2'])];
+      else if (f === 'm4a') codec = ['-c:a', 'aac', '-b:a', (kb || 192) + 'k'];
+      else codec = ['-c:a', 'pcm_s16le'];
+      return ['-i', n[0], '-vn', ...codec, 'out.' + ext];
+    }, () => 'out.' + ext, '');
+    return [{ name: baseName(files[0].name) + '.' + ext, blob: new Blob([blob], { type: AUDIO_MIME[ext] }) }];
   }
 });
 
