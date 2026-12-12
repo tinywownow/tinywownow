@@ -162,6 +162,7 @@ const urls = []; // for sitemap: {path, priority}
 /* tool pages */
 D.TOOLS.forEach(t => {
   const c = cat(t.c), K = C.tools[t.id];
+  const guide = require('./blog.js').find(p => p.guide && p.guide.tool === t.id);
   if (!K) throw new Error('Missing content for ' + t.id);
   const crumbs = [{ name: 'Home', href: '/' }, { name: c.name, href: '/' + c.slug }, { name: t.n }];
   const related = toolsOf(t.c).filter(x => x.id !== t.id).slice(0, 6);
@@ -170,7 +171,8 @@ D.TOOLS.forEach(t => {
     '<div class="tool-hdr"><div class="tool-hdr-ico ' + c.ic + '" style="background:' + c.col[1] + '">' + D.gl(t, 30) + '</div><div><h1 class="tool-hdr-title">' + esc(t.n) + '</h1>' +
     '<p class="tool-hdr-desc">' + esc(K.answer) + '</p><div class="feat-pills"><div class="fpill"><span>&#10003;</span> Free forever</div><div class="fpill"><span>&#10003;</span> No sign-up</div><div class="fpill"><span>&#10003;</span> Files stay on your device</div></div></div></div>' +
     '<div id="toolUI"><noscript><p class="noscript-msg">This tool needs JavaScript. Please turn it on in your browser.</p></noscript></div>' +
-    '<section class="seo-sec"><h2>How to use ' + esc(t.n) + '</h2><ol class="seo-steps">' + K.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol></section>' +
+    '<section class="seo-sec"><h2>How to use ' + esc(t.n) + '</h2><ol class="seo-steps">' + K.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol>' +
+    (guide ? '<p class="guide-link"><a href="/blog/' + guide.slug + '">' + esc(guide.guide.text) + '</a></p>' : '') + '</section>' +
     '<section class="seo-sec"><h2>When to use ' + esc(t.n) + '</h2><ul class="tip-list use-list">' + K.use.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
     '<section class="seo-sec"><h2>Tips for ' + esc(t.n) + '</h2><ul class="tip-list">' + K.tips.map(s => '<li>' + s + '</li>').join('') + '</ul></section>' +
     '<section class="seo-sec"><h2>Limits of ' + esc(t.n) + '</h2><ul class="tip-list limit-list">' + K.limits.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
@@ -245,7 +247,7 @@ const BLOG_AUTHOR = { '@type': 'Organization', '@id': ORG_ID, name: NAME + ' tea
   POSTS.forEach(p => {
     const pc = [{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: p.title }];
     const tl = p.tools.map(byId).filter(Boolean);
-    const related = (p.related || []).concat(POSTS.map(x => x.slug)).filter((v, i, a) => v !== p.slug && a.indexOf(v) === i).map(sl => POSTS.find(x => x.slug === sl)).filter(Boolean).slice(0, 3);
+    const related = (p.related || []).concat(p.relatedOnly ? [] : POSTS.map(x => x.slug)).filter((v, i, a) => v !== p.slug && a.indexOf(v) === i).map(sl => POSTS.find(x => x.slug === sl)).filter(Boolean).slice(0, 3);
     const toc = (p.body.match(/<h2 id="[^"]+">.*?<\/h2>/g) || []).map(h => { const m = h.match(/<h2 id="([^"]+)">(.*?)<\/h2>/); return '<li><a href="#' + m[1] + '">' + m[2].replace(/<[^>]+>/g, '') + '</a></li>'; })
       .concat(['<li><a href="#faq">Frequently asked questions</a></li>', (p.sources && p.sources.length) ? '<li><a href="#sources">Sources</a></li>' : '', related.length ? '<li><a href="#related">Related guides</a></li>' : '']).join('');
     const aside = '<aside class="post-aside" aria-label="Try the tool">' +
@@ -293,6 +295,7 @@ write('llms.txt', '# ' + NAME + '\n\n> Free online tools for images, PDFs, video
 write('llms-full.txt', '# ' + NAME + ' - full tool guide\n\nLast updated: ' + TODAY + '\n\n' + D.TOOLS.map(t => {
   const K = C.tools[t.id];
   return '## ' + t.n + '\nURL: ' + abs('/' + t.slug) + '\n' + K.answer + '\n\nHow to use:\n' + K.steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\n\nLimits:\n' + K.limits.map(s => '- ' + s).join('\n') + '\n\n' + K.faq.map(q => 'Q: ' + q[0] + '\nA: ' + q[1]).join('\n\n') + '\n';
-}).join('\n---\n\n'));
+}).join('\n---\n\n') +
+  (POSTS.length ? '\n# Guides\n\n' + POSTS.map(p => '## ' + p.title + '\nURL: ' + abs('/blog/' + p.slug) + '\n' + p.answer + '\n\n' + p.faq.map(q => 'Q: ' + q[0] + '\nA: ' + q[1]).join('\n\n') + '\n').join('\n') : ''));
 
 console.log('Built ' + written.length + ' files for ' + SITE + ' (' + urls.length + ' URLs in sitemap)' + (hasOg ? '' : ' - no og-image.png found'));

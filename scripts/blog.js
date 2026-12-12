@@ -6,16 +6,18 @@ module.exports = [
   {
     slug: 'extract-audio-from-video',
     title: 'How to Extract Audio from Video on Windows',
-    seoTitle: 'How to Extract Audio from Video on Windows',
-    h1: 'How to Extract Audio from a Video on Windows',
-    meta: 'Save the sound of a video as MP3, M4A or WAV on Windows. See real file sizes, a lossless method, and steps for VLC, Clipchamp, Mac and iPhone.',
+    seoTitle: 'How to Extract Audio from Video on Windows, Free',
+    h1: 'How to Extract Audio from Video on Windows',
+    meta: 'Extract audio from video free on Windows, no upload. Save MP3, M4A or WAV, see file sizes, a lossless method, and VLC, Clipchamp, Mac and iPhone steps.',
     og: '/blog-img/extract-audio-from-video-og.png',
     ogAlt: 'Get the sound out of a video on Windows as MP3, M4A or WAV. Free tool from TinyWow Now.',
     related: ['compress-video-for-email'],
+    relatedOnly: true,
+    guide: { tool: 'extract-audio', text: 'Read our tested guide: How to Extract Audio from Video on Windows' },
     author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
     published: '2026-12-13',
     updated: '2026-12-13',
-    readMin: 5,
+    readMin: 6,
     answer: 'To extract audio from a video on Windows, open our free Extract Audio from Video tool, add the file and pick MP3, M4A or WAV. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.',
     body:
       '<h2 id="glance">Which format should you pick?</h2>' +
@@ -26,8 +28,9 @@ module.exports = [
       '<tr><td>WAV</td><td>30.28 MB</td><td>Converted to uncompressed sound</td><td>Editing software and transcription apps that ask for WAV</td></tr>' +
       '<tr><td>Direct copy with FFmpeg</td><td>2.24 MB</td><td>No</td><td>Keeping the original sound exactly</td></tr>' +
       '</tbody></table></div>' +
-      '<p>If you are not sure, choose MP3. Music and stereo recordings can give larger files than our spoken test.</p>' +
+      '<p>If you are not sure, choose MP3. Music can give larger files than speech, as our second test below shows.</p>' +
       '<h2 id="browser">How to extract audio in your browser</h2>' +
+      '<p>People also call this converting video to MP3, or MP4 to MP3 when the video is an MP4 file. The tool saves MP3 at high-quality variable bitrate (VBR level 2) and M4A at a 192 kbps setting.</p>' +
       '<ol>' +
       '<li>Open <a href="/extract-audio-from-video">Extract Audio from Video</a>.</li>' +
       '<li>Add your video. MP4, MOV, MKV, WebM and AVI files all work.</li>' +
@@ -40,11 +43,20 @@ module.exports = [
       '<h2 id="test">What we measured</h2>' +
       '<p>We ran the test on 13 December 2026 in Chrome on a Windows 10 PC. The MP3 took about 16 seconds with the engine download, the M4A about 18 and the WAV about 1. Your times will depend on your computer and the length of the video.</p>' +
       '<p>One result surprised us. The sound inside our video was 2.24 MB, but the M4A from the tool was 3.20 MB. The tool re-encodes M4A at a higher bitrate, which makes the file bigger without making it sound better. MP3 is also re-encoded, so it can lose a little detail.</p>' +
+      '<h3>A stereo music test and an MKV test</h3>' +
+      '<p>We then made two more 3 minute test videos. One carries stereo music, looped from the ringtones that come with Windows. The other is an MKV file with spoken Opus audio.</p>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Test video</th><th>Video size</th><th>Saved as</th><th>Audio size</th></tr></thead><tbody>' +
+      '<tr><td>MP4 with stereo music</td><td>47.08 MB</td><td>MP3</td><td>2.69 MB</td></tr>' +
+      '<tr><td>MP4 with stereo music</td><td>47.08 MB</td><td>M4A</td><td>4.02 MB</td></tr>' +
+      '<tr><td>MKV with spoken audio</td><td>45.05 MB</td><td>MP3</td><td>2.27 MB</td></tr>' +
+      '</tbody></table></div>' +
+      '<p>With the video engine already downloaded, each run took about 5 to 9 seconds. The music video held 4.01 MB of sound, so its M4A barely grew.</p>' +
+      '<figure><img src="/blog-img/extract-audio-mkv-result.webp" width="881" height="474" loading="lazy" alt="A 45.05 MB MKV video added to the tool and a finished 2.27 MB MP3 file with a Download button"><figcaption>The MKV test: a 45.05 MB file in, a 2.27 MB MP3 out.</figcaption></figure>' +
       '<h2 id="lossless">How to keep the original sound without re-encoding</h2>' +
       '<p>FFmpeg is a free command line program that can copy the sound out of a video untouched. Install it, open a terminal in the folder with your video and run this line:</p>' +
       '<pre><code>ffmpeg -i video.mp4 -vn -c:a copy audio.m4a</code></pre>' +
       '<p>The <code>-vn</code> part drops the picture, and <code>-c:a copy</code> copies the sound as it is. We compared checksums of the audio before and after on our test file, and they matched exactly.</p>' +
-      '<p>The <code>.m4a</code> ending suits AAC sound, which most MP4 videos use. An MKV or WebM file may hold another kind of sound, so FFmpeg can refuse that ending.</p>' +
+      '<p>The <code>.m4a</code> ending suits AAC sound, which most MP4 videos use. An MKV or WebM file may hold another kind of sound. On our MKV with Opus audio, FFmpeg refused the .m4a ending, and the same command worked with .opus.</p>' +
       '<h2 id="vlc">How to convert video to MP3 with VLC</h2>' +
       '<p>VLC is a free media player that can also save the sound of a video. We did not test it for this guide; the steps below follow a university help page listed under Sources.</p>' +
       '<ol>' +
@@ -71,7 +83,10 @@ module.exports = [
       ['Which is better, MP3 or M4A?', 'MP3 plays on the widest range of devices. M4A suits phones and Apple apps. For speech, you are unlikely to notice a difference.'],
       ['Why is my WAV file so large?', 'WAV stores sound without compression, so CD quality stereo takes about 10 MB a minute.'],
       ['Can I extract audio from an MKV or MOV file?', 'Yes. The tool accepts MKV and MOV files as well as MP4, WebM and AVI.'],
-      ['Can I paste a YouTube link?', 'No. The tool works with video files saved on your device, not with links.']
+      ['Can I paste a YouTube link?', 'No. The tool works with video files saved on your device, not with links.'],
+      ['What is the largest video I can use?', 'The tool accepts files up to about 700 MB.'],
+      ['How long does it take?', 'In our test, a 3 minute, 45 MB video took about 16 seconds for MP3, including the first engine download.'],
+      ['Can I extract only part of the audio?', 'Cut the video first with Trim Video, then extract the audio from the shorter clip.']
     ],
     sources: [
       { n: 'FFmpeg documentation', u: 'https://ffmpeg.org/ffmpeg.html' },

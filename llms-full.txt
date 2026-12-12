@@ -1567,3 +1567,174 @@ A: No. Your text stays in your browser.
 
 Q: Can I reverse a list?
 A: Yes. Paste the list, one item per line, and choose Reverse Lines.
+
+# Guides
+
+## How to Extract Audio from Video on Windows
+URL: https://www.tinywownow.com/blog/extract-audio-from-video
+To extract audio from a video on Windows, open our free Extract Audio from Video tool, add the file and pick MP3, M4A or WAV. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.
+
+Q: How do I extract audio from a video for free?
+A: Use a browser tool such as Extract Audio from Video, or a free program such as VLC or FFmpeg. None of them asks for payment.
+
+Q: Can I extract audio from video without losing quality?
+A: Yes. Copy the sound with FFmpeg using the -c:a copy option. Saving as MP3 or M4A in our tool re-encodes it.
+
+Q: Which is better, MP3 or M4A?
+A: MP3 plays on the widest range of devices. M4A suits phones and Apple apps. For speech, you are unlikely to notice a difference.
+
+Q: Why is my WAV file so large?
+A: WAV stores sound without compression, so CD quality stereo takes about 10 MB a minute.
+
+Q: Can I extract audio from an MKV or MOV file?
+A: Yes. The tool accepts MKV and MOV files as well as MP4, WebM and AVI.
+
+Q: Can I paste a YouTube link?
+A: No. The tool works with video files saved on your device, not with links.
+
+Q: What is the largest video I can use?
+A: The tool accepts files up to about 700 MB.
+
+Q: How long does it take?
+A: In our test, a 3 minute, 45 MB video took about 16 seconds for MP3, including the first engine download.
+
+Q: Can I extract only part of the audio?
+A: Cut the video first with Trim Video, then extract the audio from the shorter clip.
+
+## How to Convert HEIC to PDF on Windows
+URL: https://www.tinywownow.com/blog/convert-heic-to-pdf
+To convert HEIC to PDF on Windows, open our free HEIC to PDF tool, and add your photos. Set the order with the arrows, then click Create PDF. You get one PDF with one photo on each page. The tool works in your browser, so the photos do not upload.
+
+Q: Can I convert several HEIC to PDF in one file?
+A: Yes. Add all the photos to HEIC to PDF at once. Each photo gets its own page, in the order of the list.
+
+Q: Do I need to convert HEIC to JPG first?
+A: No. HEIC to PDF reads the files and converts them for you while it builds the PDF.
+
+Q: Can I change the page order?
+A: Yes. Use the up and down arrows beside each file before you click Create PDF.
+
+Q: Why is my PDF larger than the HEIC photos?
+A: HEIC compresses photos better than JPG, and the PDF stores them as JPG. Compress the photos first if you need a smaller file.
+
+Q: Can I put two photos on one page?
+A: Not with this tool, which places one photo on each page. The Windows print window offers layouts with several photos per sheet.
+
+Q: Is it free to convert HEIC to PDF?
+A: Yes. Our HEIC to PDF tool is free, needs no account and adds no watermark.
+
+Q: Can I convert HEIC to PDF on a Mac?
+A: Yes. Select the photos in Finder, Control-click them and choose Quick Actions, then Create PDF.
+
+## How to Open HEIC Files on Windows, and Convert Them to JPG
+URL: https://www.tinywownow.com/blog/open-heic-files-on-windows
+To open an iPhone HEIC photo on Windows, convert it to JPG. Open HEIC to JPG, add your photos, click Convert to JPG and download the files. The conversion runs in your browser, so the photos are not uploaded. To stop the problem at its source, set the iPhone camera to Most Compatible.
+
+Q: Why can I not open HEIC files on Windows?
+A: Windows needs the HEIF Image Extensions and the HEVC Video Extensions from the Microsoft Store to read HEIC. Without them, many apps and sites cannot open the file. Converting the photo to JPG avoids the problem.
+
+Q: What is the quickest way to convert HEIC to JPG?
+A: Open HEIC to JPG, add your photos and click Convert to JPG. The conversion runs in your browser, so you need no software and the photos are not uploaded.
+
+Q: Can I convert many HEIC photos at once?
+A: Yes. Add as many photos as you like. The tool gives you each JPG, or all of them in one ZIP file.
+
+Q: Is it free to open HEIC on Windows?
+A: HEIF Image Extensions is free, but HEIC photos also need HEVC Video Extensions, which costs $0.99 in the US Microsoft Store. Converting the photos to JPG in your browser is free.
+
+Q: How do I make my iPhone save JPG instead of HEIC?
+A: Go to Settings, Camera, Formats and choose Most Compatible. Alternatively, go to Settings, Photos and set Transfer to Mac or PC to Automatic, so the phone converts photos as it copies them.
+
+Q: Does converting HEIC to JPG lose quality?
+A: A JPG is a lossy format, so the conversion compresses the photo again. At the High setting the difference is hard to see. Choose HEIC to PNG if you need a lossless copy.
+
+Q: Does the converted photo keep its location data?
+A: No. The tool writes the JPG from the picture pixels and does not copy EXIF data such as the GPS location or the camera model.
+
+## How to Convert Excel to CSV Without Losing Data
+URL: https://www.tinywownow.com/blog/convert-excel-to-csv
+To convert Excel to CSV, open XLS Converter, add your workbook, choose CSV and download the result. A CSV holds one sheet and stores values instead of formulas, so the tool saves each sheet as its own file. Check dates, formatted numbers and leading zeros before you import the result.
+
+Q: Can a CSV file hold more than one sheet?
+A: No. A CSV holds one sheet. XLS Converter saves each sheet as its own CSV file and lets you download all of them as one ZIP.
+
+Q: Does the CSV keep my formulas?
+A: No. The CSV stores the calculated value, such as 28.5, and not the formula behind it. Keep the original workbook if you need the formulas.
+
+Q: Why did my leading zeros disappear?
+A: Excel removes leading zeros from numbers by default. Format the column as Text before you type the values. The tool exports exactly what each cell displays.
+
+Q: Why does my number have a comma and quotes?
+A: The CSV stores the displayed text, so a number with a thousands separator keeps its comma. The quotes stop that comma from splitting the field.
+
+Q: Which files can the tool read?
+A: The tool reads .xlsx, .xls, .csv and .ods files, and converts them to XLSX, XLS, CSV, ODS or HTML.
+
+Q: Does the tool upload my workbook?
+A: No. The tool runs in your browser, on your device. You can confirm this in the Network tab of your developer tools.
+
+## How to Compress a Video for Email
+URL: https://www.tinywownow.com/blog/compress-video-for-email
+To compress a video for email, check your limit first. Gmail allows up to 25 MB of attachments for personal accounts. Then lower the resolution and raise the compression until the file fits with room to spare. Compress Video on TinyWow Now does this in your browser, so your video never uploads.
+
+Q: What size should a video be for email?
+A: It must fit your provider limit with room to spare. Gmail allows 25 MB in total for personal accounts, and Workspace administrators set their own limits for work and school accounts.
+
+Q: How do I send a video that is too big for email?
+A: Compress it with Compress Video, or share a link. Gmail adds a Google Drive link automatically when your attachments exceed 25 MB.
+
+Q: Does compressing a video reduce its quality?
+A: Yes, a little. The tool uses lossy H.264 compression, and stronger levels and lower resolutions show more loss. Keep your original file.
+
+Q: Which format should I send?
+A: Send an MP4 with H.264 video and AAC audio, because it plays on nearly every device. Compress Video saves an MP4.
+
+Q: Can I set a target size such as 20 MB?
+A: Yes. Type it in Target size (MB). The tool aims for it with up to three passes and keeps the largest result that fits. It does not promise an exact size, so check the result.
+
+Q: Does the tool upload my video?
+A: No. The tool runs in your browser, on your device. You can confirm this in the Network tab of your developer tools.
+
+## How to Merge PDF Files Without Uploading Them
+URL: https://www.tinywownow.com/blog/merge-pdf-without-uploading
+To merge PDF files without uploading them, use a tool that runs in your browser, such as Merge PDF, or a program on your own computer. Add your files, set the order, click merge and download merged.pdf. You can prove that nothing uploads by watching the Network tab in your browser developer tools while you merge.
+
+Q: Is it safe to merge PDFs online?
+A: It depends on the tool. Many sites upload your files to a server, so you rely on their deletion policy. A tool that runs in your browser keeps the files on your device. You can check this yourself in the Network tab of your developer tools.
+
+Q: Does merging reduce the quality of my PDFs?
+A: No. The tool copies pages as they are, so text stays selectable and images keep their original quality.
+
+Q: Can I merge password-protected PDFs?
+A: No. Remove the password in the app that created the file, then merge. The tool names the file that needs unlocking.
+
+Q: How many PDFs can I merge at once?
+A: There is no fixed limit. The practical limit is your device memory, and a few dozen normal documents merge without trouble on most computers.
+
+Q: Can I change the order of the files?
+A: Yes. Use the up and down arrows next to each file before you click Merge PDF. The merged pages follow the order of the list.
+
+Q: Does it work on a phone?
+A: Yes, in a modern phone browser. Large files depend on your phone memory, so a big merge may run better on a computer.
+
+## How to Compress an Image to 100 KB, 50 KB or 20 KB
+URL: https://www.tinywownow.com/blog/compress-image-to-100kb
+To get a photo under 100 KB, crop it and reduce its width to about 1,000 to 1,200 pixels. Then save it as a JPG at roughly 70 to 80 percent quality. Cutting pixels does most of the work, and lowering quality alone rarely shrinks a phone photo that far without visible damage. The Compress Image tool on TinyWow Now does this for you. Type a target size such as 100 KB, and the tool finds the best quality that fits. It runs in your browser, so your photo never uploads.
+
+Q: How do I compress an image to 100 KB without losing quality?
+A: Strictly speaking, JPG compression always discards some data, so nothing at that size is truly lossless. You can avoid visible loss by cropping, reducing the width to what the form needs and keeping the quality around 75 to 80 percent. At normal viewing size most photos look the same as the original.
+
+Q: Why is my image still over the limit after compressing?
+A: Usually because the pixel size is still too large. Reduce the Max width first, then fine-tune the quality. Also check that the output format is JPG, since PNG does not shrink with the quality slider.
+
+Q: Can I set an exact target size like 100 KB?
+A: Yes. Type it in the Target size box on Compress Image, or tap 20, 50, 100 or 200 KB. The tool finds the highest quality that fits and reduces the pixel size only if it has to. When you set a target, the tool saves PNG images as JPG. We tested targets of 200, 100, 50 and 20 KB on a large 4000 by 3000 test image, and every result came in under its target.
+
+Q: Will a 50 KB image look blurry?
+A: On screen at normal size, a photo of about 800 pixels wide at 70 percent quality usually looks fine. Fine text, thin lines and large print sizes are where the loss shows.
+
+Q: What is the difference between KB and MB?
+A: A megabyte is about 1,000 kilobytes, or 1,024 in some systems. A 2 MB photo is therefore roughly 2,000 KB, and it has to lose about 95 percent of its size to fit under 100 KB.
+
+Q: Does the tool upload my image when I compress it here?
+A: No. The compression runs in your browser, and you can confirm that in the Network tab of your developer tools, as described above.
