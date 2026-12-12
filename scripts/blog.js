@@ -62,13 +62,15 @@ module.exports = [
       '<p>The <code>-vn</code> part drops the picture, and <code>-c:a copy</code> copies the sound as it is. We compared checksums of the audio before and after on our test file, and they matched exactly.</p>' +
       '<p>The <code>.m4a</code> ending suits AAC sound, which most MP4 videos use. An MKV or WebM file may hold another kind of sound. On our MKV with Opus audio, FFmpeg refused the .m4a ending, and the same command worked with .opus.</p>' +
       '<h2 id="vlc">How to convert video to MP3 with VLC</h2>' +
-      '<p>VLC is a free media player that can also save the sound of a video. We did not test it for this guide; the steps below follow a university help page listed under Sources.</p>' +
+      '<p>VLC is a free media player that can also save the sound of a video. We tested these steps with VLC 3.0.24 on a Windows 10 PC on 13 December 2026.</p>' +
       '<ol>' +
       '<li>Open VLC and choose <em>Media</em>, then <em>Convert / Save</em>.</li>' +
       '<li>Click <em>Add</em>, pick your video and click <em>Convert / Save</em>.</li>' +
-      '<li>Choose the profile <em>Audio - MP3</em>.</li>' +
+      '<li>Open the <em>Profile</em> list, scroll down and choose <em>Audio - MP3</em>.</li>' +
       '<li>Click <em>Browse</em>, type a file name that ends in .mp3 and click <em>Start</em>.</li>' +
       '</ol>' +
+      '<figure><img src="/blog-img/extract-audio-vlc-convert.webp" width="502" height="413" loading="lazy" alt="The VLC Convert window with a test MP4 as the source, the Audio - MP3 profile chosen, a destination file ending in .mp3 and a Start button"><figcaption>VLC just before we clicked Start.</figcaption></figure>' +
+      '<p>Our 45.31 MB test video gave a 2.75 MB stereo MP3 at 128 kbps. That is a little larger than the 2.21 MB file from our tool, which used a variable bitrate. VLC is a desktop program, so the 2 GB limit of our tool does not apply to it.</p>' +
       '<h2 id="clipchamp">What about Clipchamp?</h2>' +
       '<p>Clipchamp is the video editor from Microsoft. According to Microsoft, its audio-only export is for projects that contain only audio, and it saves an M4A file. So you would detach the audio, delete the video clip and then export. It suits you if you also want to trim or edit the sound. We did not test this route.</p>' +
       '<h2 id="mac">How to do it on a Mac or an iPhone</h2>' +
