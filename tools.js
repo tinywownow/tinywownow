@@ -240,14 +240,17 @@ function render(ui, t) {
   if (cfg.custom) return cfg.custom(ui, t);
   const files = [];
   const exts = cfg.exts || [];
+  // A format page (for example /mp4-to-mp3) can preset the options and the drop-zone wording through body[data-preset].
+  let P = {}; try { P = JSON.parse(document.body.dataset.preset || '{}'); } catch (e) { P = {}; }
+  const shown = P.first ? [P.first, ...exts.filter(e => e !== P.first)] : exts;
   ui.innerHTML = `
     <div class="upload cz-drop" id="tfDrop" tabindex="0" role="button" aria-label="Choose files">
       <input type="file" class="hidden-file" id="tfIn" accept="${cfg.accept}" ${cfg.multiple ? 'multiple' : ''}>
       <div class="cz-up-ico">${UP_ICO}</div>
-      <div class="up-title">${cfg.title || 'Drop your file here'}</div>
-      <div class="up-sub">${cfg.sub || (cfg.multiple ? 'You can select several files' : 'or click to browse')}</div>
+      <div class="up-title">${P.title || cfg.title || 'Drop your file here'}</div>
+      <div class="up-sub">${P.sub || cfg.sub || (cfg.multiple ? 'You can select several files' : 'or click to browse')}</div>
       <span class="cz-pick">${cfg.multiple ? 'Choose files' : 'Choose file'}</span>
-      <div class="up-fmts">${exts.map(f => `<span class="fmt">${f}</span>`).join('')}</div>
+      <div class="up-fmts">${shown.map(f => `<span class="fmt">${f}</span>`).join('')}</div>
     </div>
     <div class="tf-list" id="tfList"></div>
     ${cfg.opts ? `<div class="opts" id="tfOpts"><div class="opts-t">Options</div>${cfg.opts}</div>` : ''}
@@ -306,6 +309,7 @@ function render(ui, t) {
     else return;
     drawList();
   };
+  Object.keys(P.set || {}).forEach(id => { const e = $(ui, '#' + id); if (e) e.value = P.set[id]; });
   if (cfg.init) cfg.init(ui, o);
   go.onclick = async () => {
     err.classList.remove('show'); out.classList.remove('show'); out.innerHTML = '';
@@ -1138,13 +1142,14 @@ TOOLS['extract-audio'] = Object.assign({}, VID, {
       if (s && i[0].duration && s >= i[0].duration) throw new Error('The start time is after the end of the video.');
       const from = s ? ['-ss', String(s)] : [], len = e !== null ? ['-t', String(e - s)] : [];
       let codec;
-      if (f === 'copy') { ext = COPY_EXT[i[0].audio] || 'mka'; codec = ['-map', '0:a:0', '-c:a', 'copy']; }
+      if (f === 'copy') { ext = COPY_EXT[i[0].audio] || 'mka'; codec = ['-c:a', 'copy']; }
       else if (f === 'mp3') codec = ['-c:a', 'libmp3lame', ...(kb ? ['-b:a', kb + 'k'] : ['-q:a', '2'])];
       else if (f === 'm4a') codec = ['-c:a', 'aac', '-b:a', (kb || 192) + 'k'];
       else codec = ['-c:a', 'pcm_s16le'];
       // A copied track must be cut after -i: seeking the input first leaves broken timestamps in .opus files.
       const late = f === 'copy';
-      return [...(late ? [] : from), '-i', n[0], ...(late ? from : []), ...len, '-vn', ...codec, 'out.' + ext];
+      // Always the first audio track, so the result does not depend on how ffmpeg ranks the tracks.
+      return [...(late ? [] : from), '-i', n[0], ...(late ? from : []), ...len, '-vn', '-map', '0:a:0', ...codec, 'out.' + ext];
     }, () => 'out.' + ext, '', { mount: true, max: 2 * 1073741824 });
     return [{ name: baseName(files[0].name) + '.' + ext, blob: new Blob([blob], { type: AUDIO_MIME[ext] }) }];
   }

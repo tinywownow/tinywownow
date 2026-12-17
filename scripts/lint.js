@@ -146,6 +146,15 @@ BLOG.forEach(p => {
   p.faq.forEach((q, i) => { checkText(w0 + ' faq q' + (i + 1), q[0]); checkText(w0 + ' faq a' + (i + 1), q[1]); });
 });
 
+require('./pairs.js').forEach(P => {
+  const w0 = 'pair ' + P.slug;
+  checkText(w0 + ' answer', P.answer);
+  if (P.meta.length > 160) err(w0, 'meta longer than 160 (' + P.meta.length + ')', P.meta);
+  P.steps.concat(P.limits).forEach((x, i) => checkText(w0 + ' line ' + (i + 1), x));
+  P.sections.forEach((sec, k) => (sec[1].match(/<p>[\s\S]*?<\/p>/g) || []).forEach((x, i) => { const t = strip(x); checkText(w0 + ' s' + (k + 1) + ' p' + (i + 1), t); if (sentences(t).length > 4) warn(w0 + ' s' + (k + 1) + ' p' + (i + 1), 'paragraph has ' + sentences(t).length + ' sentences'); }));
+  P.faq.forEach((q, i) => { checkText(w0 + ' faq q' + (i + 1), q[0]); checkText(w0 + ' faq a' + (i + 1), q[1]); });
+});
+
 /* ---------- output ---------- */
 const fleschAll = 206.835 - 1.015 * (FRE.w / FRE.s) - 84.6 * (FRE.y / FRE.w);
 console.log('Checked: ' + D.TOOLS.length + ' tools, ' + D.CATS.length + ' categories, home, ' + Object.keys(C.pages).length + ' info pages, ' + BLOG.length + ' blog posts');

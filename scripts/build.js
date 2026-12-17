@@ -173,7 +173,8 @@ D.TOOLS.forEach(t => {
     '<p class="tool-hdr-desc">' + esc(K.answer) + '</p><div class="feat-pills"><div class="fpill"><span>&#10003;</span> Free forever</div><div class="fpill"><span>&#10003;</span> No sign-up</div><div class="fpill"><span>&#10003;</span> Files stay on your device</div></div></div></div>' +
     '<div id="toolUI"><noscript><p class="noscript-msg">This tool needs JavaScript. Please turn it on in your browser.</p></noscript></div>' +
     '<section class="seo-sec"><h2>How to use ' + esc(t.n) + '</h2><ol class="seo-steps">' + K.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol>' +
-    (guide ? '<p class="guide-link"><a href="/blog/' + guide.slug + '">' + esc(guide.guide.text) + '</a></p>' : '') + '</section>' +
+    (guide ? '<p class="guide-link"><a href="/blog/' + guide.slug + '">' + esc(guide.guide.text) + '</a></p>' : '') +
+    (t.id === 'extract-audio' ? '<p class="guide-link">Starting from one format? Try <a href="/mp4-to-mp3">MP4 to MP3</a>, <a href="/mov-to-mp3">MOV to MP3</a> or <a href="/mkv-to-mp3">MKV to MP3</a>.</p>' : '') + '</section>' +
     '<section class="seo-sec"><h2>When to use ' + esc(t.n) + '</h2><ul class="tip-list use-list">' + K.use.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
     '<section class="seo-sec"><h2>Tips for ' + esc(t.n) + '</h2><ul class="tip-list">' + K.tips.map(s => '<li>' + s + '</li>').join('') + '</ul></section>' +
     '<section class="seo-sec"><h2>Limits of ' + esc(t.n) + '</h2><ul class="tip-list limit-list">' + K.limits.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
@@ -185,6 +186,34 @@ D.TOOLS.forEach(t => {
     crumbLd(crumbs.map(x => ({ name: x.name, href: x.href || '/' + t.slug }))), faqLd(faq)];
   write(t.slug + '/index.html', shell({ title: K.title + ' | ' + NAME, desc: K.meta, path: '/' + t.slug, body, jsonld: ld, bodyAttrs: 'data-tool="' + t.id + '" data-name="' + esc(t.n) + '"', needsTools: !IN_APP.has(t.id) }));
   urls.push({ path: '/' + t.slug, pr: t.id === 'compress-image' ? '0.9' : '0.8' });
+});
+
+/* format pages: presets of the Extract Audio engine */
+const PAIRS = require('./pairs.js');
+PAIRS.forEach(P => {
+  const hub = byId('extract-audio'), c = cat(hub.c);
+  const crumbs = [{ name: 'Home', href: '/' }, { name: c.name, href: '/' + c.slug }, { name: hub.n, href: '/' + hub.slug }, { name: P.name }];
+  const others = PAIRS.filter(x => x.slug !== P.slug);
+  const preset = JSON.stringify({ title: P.drop[0], sub: P.drop[1], first: P.ext, set: { o_fmt: 'mp3' } });
+  const body = '<div class="tool-pg">' + breadcrumb(crumbs) +
+    '<div class="tool-hdr"><div class="tool-hdr-ico ' + c.ic + '" style="background:' + c.col[1] + '">' + D.gl(hub, 30) + '</div><div><h1 class="tool-hdr-title">' + esc(P.name + ' Converter') + '</h1>' +
+    '<p class="tool-hdr-desc">' + esc(P.answer) + '</p><div class="feat-pills"><div class="fpill"><span>&#10003;</span> Free forever</div><div class="fpill"><span>&#10003;</span> No sign-up</div><div class="fpill"><span>&#10003;</span> Files stay on your device</div></div></div></div>' +
+    '<div id="toolUI"><noscript><p class="noscript-msg">This tool needs JavaScript. Please turn it on in your browser.</p></noscript></div>' +
+    '<section class="seo-sec"><h2>How to convert ' + esc(P.name.split(' to ')[0]) + ' to MP3</h2><ol class="seo-steps">' + P.steps.map(s => '<li><span>' + esc(s) + '</span></li>').join('') + '</ol></section>' +
+    P.sections.map(s => '<section class="seo-sec pair-sec"><h2>' + esc(s[0]) + '</h2>' + s[1] + '</section>').join('') +
+    '<section class="seo-sec"><h2>Limits of ' + esc(P.name) + '</h2><ul class="tip-list limit-list">' + P.limits.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' +
+    faqBlock(P.name + ': frequently asked questions', P.faq) +
+    '<section class="seo-sec"><h2>Other ways to get audio from a video</h2><ul class="next-list">' +
+    '<li><a href="/' + hub.slug + '">' + esc(hub.n) + '</a><span>Every format, plus M4A, WAV and a start and end time.</span></li>' +
+    '<li><a href="/blog/extract-audio-from-video">How to Extract Audio from Video on Windows</a><span>Our tested guide, including VLC.</span></li>' +
+    others.map(o => '<li><a href="/' + o.slug + '">' + esc(o.name) + '</a><span>' + esc(o.ext.slice(1).toUpperCase()) + ' files, with its own tests.</span></li>').join('') + '</ul></section>' +
+    '<section class="seo-sec"><h2>What to do next</h2><ul class="next-list">' + [['trim-video', 'Cut the video itself, not only the sound.'], ['mute-video', 'Remove the sound instead.'], ['convert-video', 'Convert the whole video to another format.'], ['compress-video', 'Shrink the video before you share it.']].map(n => '<li><a href="/' + byId(n[0]).slug + '">' + esc(byId(n[0]).n) + '</a><span>' + esc(n[1]) + '</span></li>').join('') + '</ul></section>' +
+    '<section class="seo-sec"><h2>' + esc(P.name) + ' at a glance</h2><ul class="fact-list"><li><b>Input</b>' + esc(P.ext.slice(1).toUpperCase()) + ', and other common video formats</li><li><b>Output</b>MP3, M4A, WAV or the original audio format</li><li><b>Price</b>Free, no sign-up, no watermark</li><li><b>Privacy</b>TinyWow Now runs this tool in your browser; files are not uploaded</li><li><b>Tested</b>18 December 2026 on Windows 10</li><li><b>Last updated</b>' + TODAY_LONG + '</li></ul></section></div>';
+  const ld = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: P.name + ' Converter', url: abs('/' + P.slug), description: P.answer, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, dateModified: TODAY, inLanguage: 'en', publisher: { '@id': ORG_ID } },
+    crumbLd(crumbs.map(x => ({ name: x.name, href: x.href || '/' + P.slug }))), faqLd(P.faq)];
+  write(P.slug + '/index.html', shell({ title: P.title + ' | ' + NAME, desc: P.meta, path: '/' + P.slug, body, jsonld: ld, needsTools: true,
+    bodyAttrs: 'data-tool="' + hub.id + '" data-name="' + esc(hub.n) + '" data-preset="' + esc(preset) + '"' }));
+  urls.push({ path: '/' + P.slug, pr: '0.7' });
 });
 
 /* category pages */
@@ -291,12 +320,14 @@ write('robots.txt', [
 const catBlocks = D.CATS.map(c => '## ' + c.name + '\n' + toolsOf(c.id).map(t => '- [' + t.n + '](' + abs('/' + t.slug) + '): ' + t.d).join('\n')).join('\n\n');
 write('llms.txt', '# ' + NAME + '\n\n> Free online tools for images, PDFs, videos, files and text. Every tool runs in the visitor\'s web browser, so files are processed on the user\'s own device and are not uploaded. No sign-up, no watermark.\n\n' +
   '## Key facts\n- Price: free, no account needed\n- Privacy: files are processed locally in the browser and are never uploaded to a server\n- Popular tool: image compressor for JPG, PNG and WebP at ' + abs('/compress-image') + '\n- Number of tools: ' + D.TOOLS.length + '\n- Contact: ' + CFG.email + '\n\n' + catBlocks +
+  '\n\n## Format pages\n' + PAIRS.map(P => '- [' + P.name + ' Converter](' + abs('/' + P.slug) + '): ' + P.answer).join('\n') +
   (POSTS.length ? '\n\n## Blog\n' + POSTS.map(p => '- [' + p.title + '](' + abs('/blog/' + p.slug) + '): ' + p.answer).join('\n') : '') +
   '\n\n## Optional\n- [About](' + abs('/about') + '): who we are and how the tools work\n- [Privacy Policy](' + abs('/privacy') + ')\n- [Full tool guide for language models](' + abs('/llms-full.txt') + ')\n');
 write('llms-full.txt', '# ' + NAME + ' - full tool guide\n\nLast updated: ' + TODAY + '\n\n' + D.TOOLS.map(t => {
   const K = C.tools[t.id];
   return '## ' + t.n + '\nURL: ' + abs('/' + t.slug) + '\n' + K.answer + '\n\nHow to use:\n' + K.steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\n\nLimits:\n' + K.limits.map(s => '- ' + s).join('\n') + '\n\n' + K.faq.map(q => 'Q: ' + q[0] + '\nA: ' + q[1]).join('\n\n') + '\n';
 }).join('\n---\n\n') +
+  '\n# Format pages\n\n' + PAIRS.map(P => '## ' + P.name + ' Converter\nURL: ' + abs('/' + P.slug) + '\n' + P.answer + '\n\nLimits:\n' + P.limits.map(x => '- ' + x).join('\n') + '\n\n' + P.faq.map(q => 'Q: ' + q[0] + '\nA: ' + q[1]).join('\n\n') + '\n').join('\n') +
   (POSTS.length ? '\n# Guides\n\n' + POSTS.map(p => '## ' + p.title + '\nURL: ' + abs('/blog/' + p.slug) + '\n' + p.answer + '\n\n' + p.faq.map(q => 'Q: ' + q[0] + '\nA: ' + q[1]).join('\n\n') + '\n').join('\n') : ''));
 
 console.log('Built ' + written.length + ' files for ' + SITE + ' (' + urls.length + ' URLs in sitemap)' + (hasOg ? '' : ' - no og-image.png found'));

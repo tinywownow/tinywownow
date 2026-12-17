@@ -1,6 +1,6 @@
 # TinyWow Now - full tool guide
 
-Last updated: 2026-12-13
+Last updated: 2026-12-18
 
 ## Merge PDF
 URL: https://www.tinywownow.com/merge-pdf
@@ -1567,6 +1567,74 @@ A: No. Your text stays in your browser.
 
 Q: Can I reverse a list?
 A: Yes. Paste the list, one item per line, and choose Reverse Lines.
+
+# Format pages
+
+## MP4 to MP3 Converter
+URL: https://www.tinywownow.com/mp4-to-mp3
+Convert MP4 to MP3 in your browser. Add an MP4, keep MP3 selected, and click Extract audio. The video never leaves your device. You can pick a bitrate from 96 to 320 kbps, or save the original sound without re-encoding.
+
+Limits:
+- The tool refuses files over about 2 GB, and a phone may struggle with a large one.
+- The first use downloads a converter of about 30 MB, so the first run takes longer.
+- If the MP4 has several audio tracks, the tool uses the first one.
+- The tool stops with a message when the MP4 has no sound.
+
+Q: Does converting MP4 to MP3 lower the quality?
+A: Yes, a little. The sound in most MP4 files is AAC, and MP3 needs a second lossy encode. At the Standard setting our test file came out near the bitrate of the original track. Choose Original sound if you want no loss at all.
+
+Q: Why is my MP3 bigger than the sound inside the MP4?
+A: You probably chose a high bitrate. In our test a 320 kbps MP3 took 6.87 MB, while the AAC track inside the MP4 took 2.24 MB. A higher bitrate does not add detail that the video never had.
+
+Q: How long does it take to convert an MP4 to MP3?
+A: Our 3 minute MP4 finished in about 8 to 10 seconds on a Windows 10 PC, with the converter loading included. Longer videos and phones take longer.
+
+Q: Can I convert an MP4 that has no sound?
+A: No. The tool tells you that the video has no audio track.
+
+## MOV to MP3 Converter
+URL: https://www.tinywownow.com/mov-to-mp3
+Convert MOV to MP3 in your browser. Add an MOV file, keep MP3 selected, and click Extract audio. The tool reads only the sound, so it does not decode the picture, and the video stays on your device.
+
+Limits:
+- The tool refuses files over about 2 GB, and a phone may struggle with a large one.
+- The first use downloads a converter of about 30 MB.
+- We tested on a Windows 10 computer only, not on Safari or an iPhone.
+- If the MOV has several audio tracks, the tool uses the first one.
+
+Q: Does the tool decode the HEVC video in an MOV?
+A: No. It reads the sound track and skips the picture, so the video codec does not slow the conversion. Our HEVC test took about as long as our MP4 test of the same length.
+
+Q: Will MOV to MP3 work on my iPhone?
+A: We do not know yet. We tested only on a Windows 10 computer, and we have not run the tool in Safari or on an iPhone.
+
+Q: Should I pick MP3 or Original sound for a phone video?
+A: Pick MP3 for the widest playback and a smaller file. Pick Original sound to keep the recorded track unchanged. In our MOV test the MP3 was 2.69 MB and the original sound was 4.01 MB.
+
+Q: Why does the MP3 come out smaller than the M4A?
+A: The Standard MP3 setting aimed at about 125 kbps for this file, while the M4A setting kept near 186 kbps.
+
+## MKV to MP3 Converter
+URL: https://www.tinywownow.com/mkv-to-mp3
+Convert MKV to MP3 in your browser. Add an MKV file, keep MP3 selected, and click Extract audio. The tool always uses the first audio track, and the video stays on your device.
+
+Limits:
+- The tool refuses files over about 2 GB, and a phone may struggle with a large one.
+- The first use downloads a converter of about 30 MB.
+- The tool uses the first audio track and has no way to pick another one.
+- The tool stops with a message when the MKV has no sound.
+
+Q: Which audio track does MKV to MP3 use?
+A: The first audio track in the file. In our two-track test that was a mono Opus track, even though the second track was stereo.
+
+Q: Can I choose the second audio track of an MKV?
+A: Not in this tool. Use FFmpeg on your computer with the option -map 0:a:1, which we tested on our two-track file.
+
+Q: Why did Original sound give me an .opus file?
+A: Your MKV holds Opus sound, and the tool copies it into an .opus file because an .m4a file cannot take Opus. Choose MP3 if your player cannot open .opus.
+
+Q: Does an MKV with subtitles work?
+A: The tool saves only the first audio track, so the tool leaves subtitles out. We tested files without subtitles, so we cannot say more.
 
 # Guides
 

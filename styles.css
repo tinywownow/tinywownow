@@ -589,3 +589,7 @@ a.aside-cta em{font-style:normal;font-weight:700;margin-top:6px}
 .post-toc .toc-h{margin:0 0 8px;font-size:1.05rem;border:0;padding:0}
 .post pre{overflow-x:auto;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:.85rem}
 .guide-link{margin-top:12px;font-weight:600}.guide-link a{text-decoration:underline}
+.pair-sec p{color:var(--text2);line-height:1.65;margin:0 0 12px}
+.pair-sec pre{overflow-x:auto;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.85rem}
+.pair-sec code{font-size:.88em}
+.tbl-note{font-size:.82rem;color:var(--text3)}

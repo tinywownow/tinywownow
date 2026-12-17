@@ -16,7 +16,7 @@ module.exports = [
     guide: { tool: 'extract-audio', text: 'Read our tested guide: How to Extract Audio from Video on Windows' },
     author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
     published: '2026-12-13',
-    updated: '2026-12-13',
+    updated: '2026-12-18',
     readMin: 6,
     answer: 'To extract audio from a video on Windows, open our free Extract Audio from Video tool and add the file. Pick MP3, M4A, WAV or Original sound. Then click Extract audio. The video stays on your computer. In our test, a 3 minute video of 45 MB gave a 2.2 MB MP3.',
     body:
@@ -29,6 +29,7 @@ module.exports = [
       '<tr><td>Original sound (copy)</td><td>2.24 MB</td><td>No</td><td>Keeping the original sound exactly</td></tr>' +
       '</tbody></table></div>' +
       '<p>If you are not sure, choose MP3. Music can give larger files than speech, as our second test below shows.</p>' +
+      '<p>Starting from one format? We also tested <a href="/mp4-to-mp3">MP4 to MP3</a>, <a href="/mov-to-mp3">MOV to MP3</a> (with an HEVC file) and <a href="/mkv-to-mp3">MKV to MP3</a> (with Opus and two audio tracks).</p>' +
       '<h2 id="browser">How to extract audio in your browser</h2>' +
       '<p>People also call this converting video to MP3, or MP4 to MP3 when the video is an MP4 file. By default the tool saves MP3 at high-quality variable bitrate (VBR level 2) and M4A at a 192 kbps setting.</p>' +
       '<ol>' +
