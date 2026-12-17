@@ -39,7 +39,7 @@ module.exports = [
     ext: '.mov',
     name: 'MOV to MP3',
     title: 'MOV to MP3 Converter, Free and Private',
-    meta: 'Convert an MOV video to MP3 free in your browser, with no upload. Tested with an HEVC MOV, with sizes for MP3, M4A and the original sound.',
+    meta: 'Convert a MOV video to MP3 free in your browser, with no upload. Tested with an HEVC MOV, with sizes for MP3, M4A and the original sound.',
     answer: 'Convert MOV to MP3 in your browser. Add an MOV file, keep MP3 selected, and click Extract audio. The tool reads only the sound, so it does not decode the picture, and the video stays on your device.',
     drop: ['Drop an MOV video here', 'or click to browse. Other video formats work too.'],
     steps: ['Add your MOV file.', 'Leave MP3 selected, or choose M4A or Original sound.', 'Click Extract audio, then download the file.'],
