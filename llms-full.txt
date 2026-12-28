@@ -1,6 +1,6 @@
 # TinyWow Now - full tool guide
 
-Last updated: 2026-12-18
+Last updated: 2026-12-29
 
 ## Merge PDF
 URL: https://www.tinywownow.com/merge-pdf
@@ -1637,6 +1637,28 @@ Q: Does an MKV with subtitles work?
 A: The tool saves only the first audio track, so the tool leaves subtitles out. We tested files without subtitles, so we cannot say more.
 
 # Guides
+
+## How to Make a Scanned PDF Searchable
+URL: https://www.tinywownow.com/blog/make-scanned-pdf-searchable
+To make a scanned PDF searchable, open our free OCR PDF tool, add the file, choose the language and click Make PDF searchable. The tool adds hidden text under your page images. Your PDF stays on your computer. In our test, a clean one page scan gave 226 of 226 words correct.
+
+Q: Can I make a scanned PDF searchable for free?
+A: Yes. Our OCR PDF tool is free, with no sign-up and no watermark. OCRmyPDF is a free program for your own computer.
+
+Q: Do I need Adobe Acrobat?
+A: No. A browser tool or a free program such as OCRmyPDF can add the text layer.
+
+Q: Will OCR change how my PDF looks?
+A: No. Our tool keeps your page images and adds hidden text under them.
+
+Q: Why can I still not find a word after OCR?
+A: The tool may have misread it. Open the .txt file to see what it read, and scan the page again if it is grainy.
+
+Q: Does it work with Urdu?
+A: The tool reads Urdu and gives you a text file. It cannot place Urdu text inside the PDF.
+
+Q: Can I turn the scan into a Word file?
+A: Yes. Make the PDF searchable first, then use PDF to Word. Check the result by eye.
 
 ## How to Extract Audio from Video on Windows
 URL: https://www.tinywownow.com/blog/extract-audio-from-video

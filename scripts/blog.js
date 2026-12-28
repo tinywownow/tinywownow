@@ -4,6 +4,83 @@
 'use strict';
 module.exports = [
   {
+    slug: 'make-scanned-pdf-searchable',
+    title: 'How to Make a Scanned PDF Searchable',
+    seoTitle: 'How to Make a Scanned PDF Searchable, Free',
+    h1: 'How to Make a Scanned PDF Searchable (Without Uploading It)',
+    meta: 'Make a scanned PDF searchable free in your browser, with no upload. See our OCR test on clean, tilted, low resolution, faint and grainy pages.',
+    og: '/blog-img/make-scanned-pdf-searchable-og.png',
+    ogAlt: 'Make a scanned PDF searchable, free and in your browser. Tool from TinyWow Now.',
+    related: ['merge-pdf-without-uploading'],
+    guide: { tool: 'ocr-pdf', text: 'Read our tested guide: How to Make a Scanned PDF Searchable' },
+    author: { name: 'Ahmad Ashraf', bio: 'writes the guides on TinyWow Now and tests each tool in the browser before publishing a guide about it.' },
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    readMin: 5,
+    answer: 'To make a scanned PDF searchable, open our free OCR PDF tool, add the file, choose the language and click Make PDF searchable. The tool adds hidden text under your page images. Your PDF stays on your computer. In our test, a clean one page scan gave 226 of 226 words correct.',
+    body:
+      '<h2 id="check">Is your PDF a scan?</h2>' +
+      '<p>A scanned PDF holds a picture of each page. It looks like text, but your computer sees only an image.</p>' +
+      '<p>Open the file and press Ctrl+F (Command+F on a Mac), then search for a word you can see. If the search finds nothing, and you cannot select a single word with the mouse, the page is a scan.</p>' +
+      '<p>OCR means optical character recognition. It reads the picture and works out the letters.</p>' +
+      '<h2 id="steps">How to make the PDF searchable</h2>' +
+      '<ol>' +
+      '<li>Open <a href="/ocr-pdf">OCR PDF</a>.</li>' +
+      '<li>Add your scanned PDF.</li>' +
+      '<li>Choose the <em>Language of the text</em>. For a long file, you can also type page numbers, such as 1-3, under <em>Pages</em>.</li>' +
+      '<li>Click <em>Make PDF searchable</em> and wait while the tool reads each page.</li>' +
+      '<li>Download the new PDF. You also get a .txt file with the same words.</li>' +
+      '</ol>' +
+      '<figure><img src="/blog-img/ocr-pdf-result.webp" width="913" height="836" loading="lazy" alt="A 254 KB scanned PDF in the OCR PDF tool, English chosen as the language, and a finished searchable PDF of 266 KB with 226 words recognised"><figcaption>Our real test run: a 254 KB scan in, a 266 KB searchable PDF out.</figcaption></figure>' +
+      '<p>Your pages look the same as before. The tool places the words it read under the picture, where you cannot see them. A page that already has selectable text stays as it is.</p>' +
+      '<p>The first run downloads the language data, so it needs an internet connection.</p>' +
+      '<h2 id="test">How accurate is it? Our test</h2>' +
+      '<p>We wrote a one page room hire agreement with 226 words, including dates, times, prices and a reference number. We then turned it into five imitation scans. We made these pages on a computer, not with a real scanner, so treat the figures as a guide.</p>' +
+      '<div class="tbl-wrap"><table><thead><tr><th>Test page</th><th>Words correct</th><th>What went wrong</th><th>Time</th></tr></thead><tbody>' +
+      '<tr><td>Clean, 200 dpi</td><td>226 of 226 (100%)</td><td>Nothing</td><td>11 s first run, 8 s later</td></tr>' +
+      '<tr><td>Faint grey print, slight blur</td><td>226 of 226 (100%)</td><td>Nothing</td><td>8 s</td></tr>' +
+      '<tr><td>Tilted by 5 degrees</td><td>221 of 226 (98%)</td><td>Small slips, such as &quot;Mis.&quot; for &quot;Mrs.&quot;</td><td>7 s</td></tr>' +
+      '<tr><td>Low resolution, 100 dpi</td><td>212 of 226 (94%)</td><td>Slips such as &quot;$:45&quot; for &quot;8:45&quot;</td><td>8 s</td></tr>' +
+      '<tr><td>Faint and grainy</td><td>57 of 226 (25%)</td><td>Mostly nonsense, with prices and dates lost</td><td>102 s</td></tr>' +
+      '</tbody></table></div>' +
+      '<p>We ran the test on 29 December 2026 in Chrome on a Windows 10 PC. We counted a word as correct only when its letters, numbers and punctuation all matched. Your times will depend on your computer.</p>' +
+      '<p>A five page copy of the clean scan took about 35 seconds and gave 1,130 words. The file grew from 1.24 MB to 1.29 MB.</p>' +
+      '<h2 id="quality">What spoils the result most</h2>' +
+      '<p>Grain was the problem in our test, not faint print. The faint page read perfectly. When we added speckled noise to a similar page, the score fell to 25% and the run took far longer.</p>' +
+      '<figure><img src="/blog-img/ocr-pdf-scan-quality.webp" width="1530" height="560" loading="lazy" alt="Two crops of the same faint page. The smooth one scored 226 of 226 words and the grainy one scored 57 of 226"><figcaption>You can still read both pages. The tool could read only the first one well.</figcaption></figure>' +
+      '<p>Before you run the tool, give it the best scan you can:</p>' +
+      '<ul>' +
+      '<li>Zoom in on the page. If you see speckles around the letters, scan it again.</li>' +
+      '<li>Scan at 200 dpi or higher. Our 100 dpi page lost 14 words. Our tool uses the Tesseract engine, and its makers suggest at least 300 dpi.</li>' +
+      '<li>Lay the paper straight. A 5 degree tilt cost us 5 words.</li>' +
+      '</ul>' +
+      '<p>Always check names, dates and amounts against the page before you rely on them. A search for a misread word will find nothing.</p>' +
+      '<h2 id="languages">Which languages work?</h2>' +
+      '<p>English, Spanish, French and German give you a searchable PDF and a text file. Urdu, Hindi and Arabic give you a text file only. We tested English alone, so we cannot say how accurate the other languages are.</p>' +
+      '<p>The tool reads up to 100 pages at a time. Handwriting and tilted phone photos may read poorly.</p>' +
+      '<h2 id="offline">A command line option</h2>' +
+      '<p>OCRmyPDF is a free, open source program that adds a text layer to scanned PDFs on your own computer. On Windows you install Tesseract and other parts first, so it suits people who are happy with a terminal. The basic command is:</p>' +
+      '<pre><code>ocrmypdf input.pdf output.pdf</code></pre>' +
+      '<p>Its <code>--deskew</code> option straightens crooked pages before it reads them. We did not test OCRmyPDF ourselves.</p>' +
+      '<h2 id="privacy">Is your PDF uploaded?</h2>' +
+      '<p>No. During our test the page only downloaded files and sent no upload request. The reading happens inside your browser, which matters for contracts, invoices and ID papers.</p>' +
+      '<p>Next, copy the words out with <a href="/pdf-to-text">PDF to Text</a> or make a document with <a href="/pdf-to-word">PDF to Word</a>. To shrink the file, use <a href="/compress-pdf">Compress PDF</a>.</p>',
+    faq: [
+      ['Can I make a scanned PDF searchable for free?', 'Yes. Our OCR PDF tool is free, with no sign-up and no watermark. OCRmyPDF is a free program for your own computer.'],
+      ['Do I need Adobe Acrobat?', 'No. A browser tool or a free program such as OCRmyPDF can add the text layer.'],
+      ['Will OCR change how my PDF looks?', 'No. Our tool keeps your page images and adds hidden text under them.'],
+      ['Why can I still not find a word after OCR?', 'The tool may have misread it. Open the .txt file to see what it read, and scan the page again if it is grainy.'],
+      ['Does it work with Urdu?', 'The tool reads Urdu and gives you a text file. It cannot place Urdu text inside the PDF.'],
+      ['Can I turn the scan into a Word file?', 'Yes. Make the PDF searchable first, then use PDF to Word. Check the result by eye.']
+    ],
+    sources: [
+      { n: 'OCRmyPDF documentation: Installing OCRmyPDF', u: 'https://ocrmypdf.readthedocs.io/en/latest/installation.html' },
+      { n: 'OCRmyPDF documentation: Advanced features', u: 'https://ocrmypdf.readthedocs.io/en/latest/advanced.html' },
+      { n: 'Tesseract OCR: Improving the quality of the output', u: 'https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html' }
+    ],
+    tools: ['ocr-pdf', 'pdf-to-text', 'pdf-to-word', 'compress-pdf']
+  },
+  {
     slug: 'extract-audio-from-video',
     title: 'How to Extract Audio from Video on Windows',
     seoTitle: 'How to Extract Audio from Video on Windows, Free',
